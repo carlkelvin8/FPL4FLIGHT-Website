@@ -14,10 +14,15 @@ const REVEAL_SELECTOR = [
   ".bp-ticket",
   ".channel-card",
   ".arrival-directory > *",
+  ".legal-heading",
+  ".legal-switch",
+  ".legal-website-note",
+  ".legal-section",
+  ".legal-sidebar",
 ].join(", ");
 
 const STAGGER_SELECTOR =
-  ".bento-card, .company-story > *, .pillar-card, .faq-list details, .channel-card, .arrival-directory > *";
+  ".bento-card, .company-story > *, .pillar-card, .faq-list details, .channel-card, .arrival-directory > *, .legal-section";
 
 const SPOTLIGHT_SELECTOR = ".bento-card, .pillar-card, .dispatch-panel";
 
@@ -70,7 +75,9 @@ export function SiteMotion() {
         document.querySelectorAll<HTMLElement>(".channel-visual, .dispatch-grid-bg"),
       );
       const navLinks = Array.from(
-        document.querySelectorAll<HTMLAnchorElement>(".pill-nav-links a[href^='#']"),
+        document.querySelectorAll<HTMLAnchorElement>(
+          ".pill-nav-links a[href^='#'], .legal-sidebar nav a[href^='#']",
+        ),
       );
       const navSections = navLinks
         .map((link) => {
@@ -98,7 +105,7 @@ export function SiteMotion() {
             reveal.unobserve(entry.target);
           }
         },
-        { threshold: 0.08, rootMargin: "0px 0px -36px 0px" },
+        { threshold: 0.04, rootMargin: "0px 0px -12px 0px" },
       );
 
       elements.forEach((element) => {
@@ -110,7 +117,7 @@ export function SiteMotion() {
           );
           const idx = siblings.indexOf(element);
           if (idx >= 0) {
-            const step = element.matches(".bento-card, .pillar-card") ? 90 : 65;
+            const step = element.matches(".bento-card, .pillar-card") ? 65 : 45;
             element.style.setProperty("--reveal-delay", `${(idx % 6) * step}ms`);
           }
         }
@@ -215,16 +222,20 @@ export function SiteMotion() {
           }
 
           if (railRef.current) {
-            let railSurface = "dark";
-            const railProbe = vh * 0.5;
-            for (const surface of surfaces) {
-              const rect = surface.getBoundingClientRect();
-              if (rect.top <= railProbe && rect.bottom > railProbe) {
-                railSurface = surface.dataset.surface || "dark";
+            if (waypointTargets.length < 2) {
+              railRef.current.dataset.visible = "false";
+            } else {
+              let railSurface = "dark";
+              const railProbe = vh * 0.5;
+              for (const surface of surfaces) {
+                const rect = surface.getBoundingClientRect();
+                if (rect.top <= railProbe && rect.bottom > railProbe) {
+                  railSurface = surface.dataset.surface || "dark";
+                }
               }
+              railRef.current.dataset.railTheme = railSurface;
+              railRef.current.dataset.visible = String(scrollY > 120);
             }
-            railRef.current.dataset.railTheme = railSurface;
-            railRef.current.dataset.visible = String(scrollY > 120);
           }
 
           // Update active waypoint on the flight rail

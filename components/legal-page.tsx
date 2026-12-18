@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./icon";
+import { SiteMotion } from "./site-motion";
 import { deletionSections, legalUpdated, privacySections, termsSections } from "../lib/legal-content";
 
 export function LegalPage({ kind }: { kind: "privacy" | "terms" | "deletion" }) {
@@ -11,6 +12,7 @@ export function LegalPage({ kind }: { kind: "privacy" | "terms" | "deletion" }) 
   const email = "contact.fpl4flight@gmail.com";
   const deletionEmail = `mailto:${email}?subject=${encodeURIComponent("FPL4FLIGHT account deletion request")}&body=${encodeURIComponent("Hello FPL4FLIGHT team,\n\nPlease delete my FPL4FLIGHT account and associated personal data.\n\nAccount email: [enter your account email]\n\nPlease confirm when deletion is completed. Thank you.")}`;
   return <>
+    <SiteMotion />
     <a className="skip-link" href="#legal-content">Skip to policy</a>
     <header className="site-header"><div className="container nav legal-nav"><Link href="/" className="brand" aria-label="FPL4FLIGHT home"><Image src="/brand-logo.png" width={42} height={42} alt="" /><span>FPL<span className="brand-four">4</span>FLIGHT<span className="brand-caption">AVIATION, SIMPLIFIED.</span></span></Link><Link href="/" className="text-link">Back to home <Icon size={17} /></Link></div></header>
     <main className="container legal-main" id="legal-content">
