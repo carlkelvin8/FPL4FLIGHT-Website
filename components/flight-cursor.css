@@ -23,6 +23,7 @@
   z-index: 1200;
   pointer-events: none;
   opacity: 0;
+  mix-blend-mode: difference;
   transition: opacity 0.25s ease;
   will-change: transform, opacity;
 }
@@ -37,24 +38,19 @@
   opacity: 0 !important;
 }
 
-/* Inner zero-lag core dot */
+/* Inner zero-lag core dot — pure white inverted via difference blend */
 .fc-dot-inner {
   display: block;
   width: 7px;
   height: 7px;
   margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
-  background: #2b2bfe;
-  box-shadow: 0 0 10px rgba(43, 43, 254, 0.85);
-  transition:
-    transform 0.22s var(--ease),
-    background 0.2s;
+  background: #ffffff;
+  transition: transform 0.22s var(--ease);
 }
 
 .fc-dot[data-mode="hover"] .fc-dot-inner {
-  background: #ffffff;
-  transform: scale(1.35);
-  box-shadow: 0 0 12px rgba(43, 43, 254, 0.9);
+  transform: scale(1.4);
 }
 
 .fc-dot[data-pressed="true"] .fc-dot-inner {
@@ -65,54 +61,50 @@
 .fc-ring-inner {
   position: relative;
   display: block;
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
   border-radius: 50%;
-  border: 1.5px solid #2b2bfe;
-  background: rgba(43, 43, 254, 0.06);
-  box-shadow: 0 0 0 1px rgba(1, 17, 57, 0.25);
+  border: 1.5px solid #ffffff;
+  background: transparent;
   transition:
     width 0.32s var(--ease),
     height 0.32s var(--ease),
     margin 0.32s var(--ease),
-    border-color 0.25s,
     background 0.25s,
     transform 0.32s var(--ease);
 }
 
-/* Subtle 4-way HUD ticks */
+/* Crisp 4-way HUD ticks */
 .fc-ring-inner::before,
 .fc-ring-inner::after {
   content: "";
   position: absolute;
   left: 50%;
   top: 50%;
-  background: #2b2bfe;
   transform: translate(-50%, -50%);
-  transition: opacity 0.25s, background 0.25s;
+  transition: opacity 0.25s;
 }
 
 .fc-ring-inner::before {
   width: 4px;
-  height: 1px;
-  box-shadow: -15px 0 0 #2b2bfe, 15px 0 0 #2b2bfe;
+  height: 1.5px;
+  box-shadow: -16px 0 0 #ffffff, 16px 0 0 #ffffff;
   background: transparent;
 }
 
 .fc-ring-inner::after {
-  width: 1px;
+  width: 1.5px;
   height: 4px;
-  box-shadow: 0 -15px 0 #2b2bfe, 0 15px 0 #2b2bfe;
+  box-shadow: 0 -16px 0 #ffffff, 0 16px 0 #ffffff;
   background: transparent;
 }
 
 .fc-ring[data-mode="hover"] .fc-ring-inner {
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
-  border-color: #2b2bfe;
-  background: rgba(43, 43, 254, 0.14);
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  background: rgba(255, 255, 255, 0.16);
   transform: rotate(45deg);
 }
 
