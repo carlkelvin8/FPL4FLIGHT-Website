@@ -90,7 +90,7 @@ export function ProductPreview() {
       }
       const rect = stage.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      const p = Math.min(1, Math.max(0, (vh * 0.94 - rect.top) / (vh * 0.62)));
+      const p = Math.min(1, Math.max(0, (vh * 0.96 - rect.top) / (vh * 0.52)));
       const travel = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height))) - 0.5;
       stage.style.setProperty("--fan-p", p.toFixed(4));
       stage.style.setProperty("--fan-travel", travel.toFixed(4));

@@ -100,9 +100,9 @@ export function DepartureHero() {
       const dx = targetHx - currentHx;
       const dy = targetHy - currentHy;
 
-      currentP += dp * 0.14;
-      currentHx += dx * 0.12;
-      currentHy += dy * 0.12;
+      currentP += dp * 0.2;
+      currentHx += dx * 0.16;
+      currentHy += dy * 0.16;
 
       const settled =
         Math.abs(dp) < 0.0004 && Math.abs(dx) < 0.0008 && Math.abs(dy) < 0.0008;

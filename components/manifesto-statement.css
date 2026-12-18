@@ -1,9 +1,9 @@
 .manifesto-section {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   background: var(--abyss);
   color: #f8faff;
-  min-height: 175vh;
+  min-height: 145vh;
 }
 
 .manifesto-sticky {

@@ -68,7 +68,7 @@ export function ManifestoStatement() {
 
   return (
     <section
-      className="manifesto-section"
+      className="manifesto-section sheet sheet-dark"
       id="statement"
       ref={sectionRef}
       aria-label="FPL4FLIGHT philosophy"
