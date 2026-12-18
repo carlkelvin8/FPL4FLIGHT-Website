@@ -1,19 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --abyss: #07111e;
-  --slate-deck: #0d1c30;
-  --cloud: #f4f7fb;
+  --abyss: #011139;
+  --slate-deck: #06184a;
+  --cloud: #f4f6fc;
   --white: #ffffff;
-  --sky: #38bdf8;
-  --sky-deep: #0284c7;
-  --amber: #f5b963;
-  --ink: #0a1628;
-  --muted: #52637a;
-  --line: #dde5f0;
-  --purple: #0284c7;
-  --purple-light: #e0f2fe;
-  --paper: #f4f7fb;
+  --sky: #6b7aff;
+  --sky-deep: #2b2bfe;
+  --amber: #8d99ff;
+  --ink: #011139;
+  --muted: #4b5a7c;
+  --line: #dce2f2;
+  --purple: #2b2bfe;
+  --purple-light: #eaedff;
+  --paper: #f4f6fc;
   --sheet-r: clamp(24px, 3vw, 40px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -72,7 +72,7 @@ summary:focus-visible {
 }
 
 ::selection {
-  background: rgba(56, 189, 248, 0.28);
+  background: rgba(43, 43, 254, 0.22);
 }
 
 h1,
@@ -141,12 +141,11 @@ p {
   position: fixed;
   inset: 0 0 auto;
   height: 2.5px;
-  background: linear-gradient(90deg, var(--sky), #bae6fd, var(--amber));
+  background: #2b2bfe;
   z-index: 150;
   pointer-events: none;
   transform: scaleX(var(--scroll-progress, 0));
   transform-origin: left;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
 }
 
 /* Desktop Flight Altimeter / Waypoint Scroll Rail */
@@ -229,7 +228,7 @@ p {
   top: 6px;
   bottom: 6px;
   width: 1.5px;
-  background: linear-gradient(180deg, var(--sky), var(--amber));
+  background: #2b2bfe;
   border-radius: 99px;
   transform-origin: top;
   transform: scaleY(0);
@@ -417,8 +416,8 @@ p {
   gap: 10px;
   padding: 9px 16px;
   border-radius: 999px;
-  background: var(--sky);
-  color: var(--abyss);
+  background: var(--sky-deep);
+  color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   transition: transform 0.35s var(--ease), background 0.25s, box-shadow 0.35s;
@@ -426,8 +425,8 @@ p {
 
 .pill-nav-cta:hover {
   transform: translateY(-2px);
-  background: #7dd3fc;
-  box-shadow: 0 10px 24px -10px rgba(56, 189, 248, 0.7);
+  background: #4343ff;
+  box-shadow: 0 10px 24px -10px rgba(43, 43, 254, 0.72);
 }
 
 .floating-nav-wrap[data-nav-theme="light"] .pill-nav-cta {
@@ -454,14 +453,14 @@ p {
 }
 
 .pill-btn-primary {
-  background: var(--amber);
-  color: var(--abyss);
+  background: var(--sky-deep);
+  color: #ffffff;
 }
 
 .pill-btn-primary:hover {
-  background: #ffd18a;
+  background: #4343ff;
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px -12px rgba(245, 185, 99, 0.65);
+  box-shadow: 0 14px 32px -12px rgba(43, 43, 254, 0.68);
 }
 
 .pill-btn-ghost {
@@ -579,33 +578,33 @@ p {
 }
 
 .bento-dark {
-  background: linear-gradient(155deg, #0d1c30 0%, #07111e 100%);
-  border-color: rgba(148, 197, 255, 0.16);
-  color: #f1f6fc;
+  background: #011139;
+  border-color: rgba(107, 122, 255, 0.22);
+  color: #f1f5ff;
 }
 
 .bento-dark p {
-  color: #a7bdd7;
+  color: #a9b6db;
 }
 
 .bento-dark .bento-icon {
-  background: rgba(56, 189, 248, 0.15);
-  color: var(--sky);
+  background: rgba(43, 43, 254, 0.24);
+  color: #939eff;
 }
 
 .bento-dark .bento-num {
-  color: #6b85a4;
+  color: #6f80b3;
 }
 
 .bento-dark .bento-tags span {
-  color: #cbd9ea;
-  border-color: rgba(186, 230, 253, 0.2);
+  color: #cfd8f5;
+  border-color: rgba(141, 153, 255, 0.24);
   background: rgba(255, 255, 255, 0.04);
 }
 
 .bento-sky {
-  background: linear-gradient(135deg, #e8f5ff 0%, #f5faff 100%);
-  border-color: #cbe4f9;
+  background: #eef1ff;
+  border-color: #d2d8ff;
 }
 
 .bento-top {
@@ -619,7 +618,7 @@ p {
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background: #e8f5ff;
+  background: #eaedff;
   color: var(--sky-deep);
   display: grid;
   place-items: center;
@@ -677,16 +676,16 @@ p {
   border-radius: 10px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #0369a1;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid #cce6fb;
+  color: var(--sky-deep);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #d0d7ff;
   transition: transform 0.55s var(--ease);
 }
 
 .channel-visual span:first-child {
   background: var(--abyss);
   border-color: var(--abyss);
-  color: var(--sky);
+  color: #939eff;
 }
 
 /* Company Sheet */
@@ -873,27 +872,14 @@ summary::-webkit-details-marker {
   isolation: isolate;
   overflow: hidden;
   padding: clamp(34px, 4.2vw, 52px);
-  background:
-    radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.2), transparent 46%),
-    radial-gradient(circle at 12% 94%, rgba(245, 185, 99, 0.14), transparent 44%),
-    linear-gradient(160deg, #0c1b2f 0%, #07111e 100%);
-  color: #f1f6fc;
+  background: #011139;
+  color: #f1f5ff;
   display: flex;
   flex-direction: column;
 }
 
 .dispatch-grid-bg {
-  position: absolute;
-  inset: -16px;
-  z-index: -1;
-  background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(circle at 70% 25%, #000 18%, transparent 78%);
-  transform: translate3d(0, calc(var(--px-y, 0) * -26px), 0);
-  pointer-events: none;
-  will-change: transform;
+  display: none;
 }
 
 .dispatch-top-bar {
@@ -1278,8 +1264,8 @@ a.channel-card:hover .channel-arrow {
 }
 
 .arrival-wordmark .wordmark-four {
-  color: var(--amber);
-  text-shadow: 0 0 calc(var(--footer-p, 1) * 32px) rgba(245, 185, 99, 0.45);
+  color: var(--sky-deep);
+  text-shadow: 0 0 calc(var(--footer-p, 1) * 34px) rgba(43, 43, 254, 0.65);
 }
 
 .arrival-wordmark .wordmark-ch {
@@ -1353,58 +1339,6 @@ a.channel-card:hover .channel-arrow {
     opacity: 1;
     transform: none;
     filter: none;
-  }
-
-  .bento-card::before {
-    content: "";
-    position: absolute;
-    inset: -30% auto -30% -55%;
-    width: 34%;
-    left: -55%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-    transform: skewX(-22deg);
-    pointer-events: none;
-    transition: left 0.85s var(--ease);
-  }
-
-  .bento-dark::before {
-    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.12), transparent);
-  }
-
-  .bento-card:hover::before {
-    left: 135%;
-  }
-
-  /* Pointer-tracked aviation instrument spotlight */
-  .bento-card::after,
-  .pillar-card::after,
-  .dispatch-panel::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(
-      360px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(56, 189, 248, 0.12),
-      transparent 65%
-    );
-    transition: opacity 0.35s var(--ease);
-  }
-
-  .bento-card:not(.bento-dark)::after {
-    background: radial-gradient(
-      340px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(2, 132, 199, 0.085),
-      transparent 65%
-    );
-  }
-
-  .bento-card:hover::after,
-  .pillar-card:hover::after,
-  .dispatch-panel:hover::after {
-    opacity: 1;
   }
 
   .bento-card:hover .bento-icon {
