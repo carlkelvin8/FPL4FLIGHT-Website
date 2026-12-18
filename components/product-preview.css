@@ -263,7 +263,7 @@
   font-family: var(--font-mono);
   font-size: 8.5px;
   letter-spacing: 0.12em;
-  color: #8d99ff;
+  color: #d4dcf2;
   margin-bottom: 4px;
 }
 
@@ -292,7 +292,7 @@
   display: block;
   font-family: var(--font-mono);
   font-size: 8.5px;
-  color: #b7c0ff;
+  color: #d4dcf2;
   margin-bottom: 3px;
 }
 
@@ -316,7 +316,7 @@
   display: block;
   font-family: var(--font-mono);
   font-size: 8.5px;
-  color: #9aa6ff;
+  color: #d4dcf2;
 }
 
 .fp-route-card b {
@@ -326,7 +326,7 @@
 }
 
 .fp-route-card > span {
-  color: #8d99ff;
+  color: #ffffff;
   font-weight: 700;
 }
 

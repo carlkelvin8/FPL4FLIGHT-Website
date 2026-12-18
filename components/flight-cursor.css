@@ -69,8 +69,8 @@
   height: 30px;
   margin: -15px 0 0 -15px;
   border-radius: 50%;
-  border: 1.5px solid rgba(107, 122, 255, 0.8);
-  background: rgba(43, 43, 254, 0.05);
+  border: 1.5px solid #2b2bfe;
+  background: rgba(43, 43, 254, 0.06);
   box-shadow: 0 0 0 1px rgba(1, 17, 57, 0.25);
   transition:
     width 0.32s var(--ease),
@@ -88,7 +88,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  background: rgba(107, 122, 255, 0.65);
+  background: #2b2bfe;
   transform: translate(-50%, -50%);
   transition: opacity 0.25s, background 0.25s;
 }
@@ -96,14 +96,14 @@
 .fc-ring-inner::before {
   width: 4px;
   height: 1px;
-  box-shadow: -15px 0 0 rgba(107, 122, 255, 0.65), 15px 0 0 rgba(107, 122, 255, 0.65);
+  box-shadow: -15px 0 0 #2b2bfe, 15px 0 0 #2b2bfe;
   background: transparent;
 }
 
 .fc-ring-inner::after {
   width: 1px;
   height: 4px;
-  box-shadow: 0 -15px 0 rgba(107, 122, 255, 0.65), 0 15px 0 rgba(107, 122, 255, 0.65);
+  box-shadow: 0 -15px 0 #2b2bfe, 0 15px 0 #2b2bfe;
   background: transparent;
 }
 

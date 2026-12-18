@@ -60,7 +60,11 @@
 }
 
 .stmt-accent {
-  color: #6b7aff;
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: #2b2bfe;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 8px;
 }
 
 .manifesto-horizon {

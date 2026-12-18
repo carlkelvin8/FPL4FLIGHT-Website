@@ -73,15 +73,15 @@
 
 .bp-ticket.is-ready .bp-status-pill,
 .bp-ticket.is-dispatched .bp-status-pill {
-  background: rgba(43, 43, 254, 0.24);
-  border-color: rgba(107, 122, 255, 0.55);
-  color: #b7c0ff;
+  background: #2b2bfe;
+  border-color: #2b2bfe;
+  color: #ffffff;
 }
 
 .bp-ticket.is-ready .bp-status-dot,
 .bp-ticket.is-dispatched .bp-status-dot {
-  background: #6b7aff;
-  box-shadow: 0 0 0 4px rgba(43, 43, 254, 0.32);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
 }
 
 .bp-body {
@@ -340,12 +340,12 @@
 }
 
 .bp-stub-kicker {
-  color: var(--sky);
+  color: #ffffff;
   font-weight: 700;
 }
 
 .bp-stub-coords {
-  color: var(--amber);
+  color: #d4dcf2;
 }
 
 /* Live Route Strip inside Stub */
@@ -365,7 +365,7 @@
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.1em;
-  color: #7d98b7;
+  color: #b8c4e8;
   margin-bottom: 3px;
 }
 
@@ -418,7 +418,7 @@
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.1em;
-  color: #7993b2;
+  color: #b8c4e8;
   margin-bottom: 4px;
 }
 
@@ -481,7 +481,7 @@ a.bp-freq-link:hover {
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.09em;
-  color: #7c96b4;
+  color: #b8c4e8;
 }
 
 .bp-freq-link strong {
@@ -540,7 +540,7 @@ a.bp-freq-link:hover i {
 }
 
 .bp-ticket.is-dispatched .bp-barcode-foot span:last-child {
-  color: #8d99ff;
+  color: #ffffff;
   font-weight: 700;
 }
 
