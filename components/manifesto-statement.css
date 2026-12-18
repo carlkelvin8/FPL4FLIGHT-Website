@@ -22,7 +22,7 @@
   width: min(600px, 82vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px dashed rgba(107, 122, 255, 0.16);
+  border: 1px dashed rgba(255, 255, 255, 0.16);
   transform: scale(calc(0.84 + var(--stmt-p, 1) * 0.24))
     rotate(calc(var(--stmt-p, 1) * 32deg));
   opacity: calc(0.25 + var(--stmt-p, 1) * 0.35);
@@ -62,8 +62,8 @@
 .stmt-accent {
   color: #ffffff;
   text-decoration: underline;
-  text-decoration-color: #2b2bfe;
-  text-decoration-thickness: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+  text-decoration-thickness: 3px;
   text-underline-offset: 8px;
 }
 
@@ -71,7 +71,7 @@
   width: min(240px, 52vw);
   height: 2.5px;
   margin: 40px auto 0;
-  background: rgba(107, 122, 255, 0.2);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 99px;
   overflow: hidden;
 }
@@ -79,7 +79,7 @@
 .manifesto-horizon > span {
   display: block;
   height: 100%;
-  background: #2b2bfe;
+  background: #ffffff;
   transform-origin: center;
   transform: scaleX(var(--stmt-p, 1));
   will-change: transform;
