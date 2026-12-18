@@ -48,22 +48,21 @@ export function DepartureHero() {
         root.style.setProperty("--hx", "0");
         root.style.setProperty("--hy", "0");
         if (speedRef.current) speedRef.current.textContent = "055 KT";
-        if (statusRef.current) statusRef.current.textContent = "READY FOR DEPARTURE";
+        if (statusRef.current) statusRef.current.textContent = "READY";
         return;
       }
 
-      // Smooth S-curve acceleration + dramatic 3D swoop & climb
       const smooth = p * p * (3 - 2 * p);
-      const accel = Math.pow(p, 1.52);
+      const accel = Math.pow(p, 1.48);
       const swoop = Math.sin(smooth * Math.PI);
 
-      // Fly diagonally along the aircraft's nose vector (upper-left)
-      const flyX = -accel * 108; // vw
-      const flyY = -accel * 56 - swoop * 5.5; // vh
-      const flyScale = 1 + swoop * 0.28 - Math.pow(p, 2.3) * 0.52;
-      const flyRot = -swoop * 9.5 - accel * 7.5; // gentle nose-up bank
+      // Aircraft starts center-foreground, then rockets diagonally upper-left across the sky
+      const flyX = -accel * 92; // vw
+      const flyY = -accel * 52 - swoop * 6; // vh
+      const flyScale = 1 + swoop * 0.3 - Math.pow(p, 2.3) * 0.54;
+      const flyRot = -swoop * 10 - accel * 8;
       const flyRx = swoop * 9;
-      const flyRy = -swoop * 14;
+      const flyRy = -swoop * 15;
       const flyOpacity = p < 0.76 ? 1 : clamp(1 - (p - 0.76) / 0.24, 0, 1);
       const trailP = clamp(Math.sin(clamp(p / 0.84, 0, 1) * Math.PI), 0, 1);
 
@@ -86,12 +85,12 @@ export function DepartureHero() {
       if (statusRef.current) {
         statusRef.current.textContent =
           p < 0.06
-            ? "SCROLL TO TAKE OFF"
-            : p < 0.38
-              ? "ROTATE · POSITIVE CLIMB"
+            ? "SCROLL TO FLY"
+            : p < 0.4
+              ? "ROTATE · CLIMB"
               : p < 0.76
-                ? "CLIMBING · FL085"
-                : "AIRBORNE · ON COURSE";
+                ? "FL085 · CLIMB"
+                : "AIRBORNE";
       }
     }
 
@@ -150,7 +149,6 @@ export function DepartureHero() {
       wake();
     }
 
-    // Initial sync
     targetP = computeTargetP();
     currentP = targetP;
     applyState(currentP, 0, 0);
@@ -177,20 +175,30 @@ export function DepartureHero() {
   return (
     <section className="departure" id="top" ref={sectionRef} aria-labelledby="departure-title">
       <div className="departure-sticky">
+        {/* Layer 1: Twilight Cloudscape Background */}
         <div className="departure-sky" aria-hidden="true">
           <div className="departure-camera" />
-          <div className="departure-atmosphere" />
-          <div className="departure-speedlines" />
+          <div className="departure-scrim" />
         </div>
 
-        {/* 3D Scroll-Takeoff Aircraft Layer */}
+        {/* Layer 2: Monumental Split-Offset Display Typography (Midground) */}
+        <div className="container hero-monument">
+          <h1 id="departure-title" className="hero-display">
+            <span className="hero-row hero-row-top">
+              <span>Less paperwork.</span>
+            </span>
+            <span className="hero-row hero-row-bottom">
+              <span>More sky.</span>
+            </span>
+          </h1>
+        </div>
+
+        {/* Layer 4: 3D Cirrus Aircraft Floating IN FRONT of the Monumental Type */}
         <div className="hero-aircraft-stage" aria-hidden="true">
           <div className="hero-aircraft-flight">
             <div className="hero-aircraft-hover">
-              {/* Tapered luminous wingtip vortex contrails aligned to both winglets */}
               <span className="aircraft-contrail contrail-upper" />
               <span className="aircraft-contrail contrail-lower" />
-              <span className="aircraft-glow" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/hero-aircraft.webp"
@@ -203,24 +211,13 @@ export function DepartureHero() {
               />
             </div>
           </div>
-          {/* Soft foreground cloud mist veil for 3D depth as aircraft climbs */}
-          <div className="hero-cloud-veil" />
         </div>
 
-        <div className="container departure-inner">
-          <div className="departure-lead">
-            <div className="hero-telemetry">
-              <span className="telemetry-dot" />
-              <span>Philippine Aviation Workspace</span>
-              <span className="telemetry-sep" aria-hidden="true">/</span>
-              <span className="telemetry-code">14°35′N 120°59′E</span>
-            </div>
-            <h1 id="departure-title">
-              <span className="hero-line"><span>Less paperwork.</span></span>
-              <span className="hero-line hero-line-accent"><span>More sky.</span></span>
-            </h1>
+        {/* Layer 5: Bottom Architectural Cockpit Console Dock */}
+        <div className="container hero-console">
+          <div className="hero-console-left">
             <p className="hero-sub">
-              Plan the route, complete and sign CAAP forms offline, and log every flight in one calm mobile workspace built for Philippine pilots.
+              Plan the route, sign CAAP forms offline on the ramp, and log every flight in one Philippine mobile flight deck.
             </p>
             <div className="hero-cta-row">
               <a href="#why-us" className="pill-btn pill-btn-primary">
@@ -240,26 +237,18 @@ export function DepartureHero() {
             </div>
           </div>
 
-          <div className="departure-bottom">
-            <nav className="departure-index" aria-label="Flight day chapters">
-              <a href="#why-us">
-                <small>01</small>
-                <span>Pre-flight &amp; CAAP plan</span>
-              </a>
-              <a href="#why-us">
-                <small>02</small>
-                <span>Offline at the aircraft</span>
-              </a>
-              <a href="#why-us">
-                <small>03</small>
-                <span>Logbook after landing</span>
-              </a>
-            </nav>
-
-            <div className="departure-airspeed" aria-hidden="true">
-              <span className="airspeed-pulse" />
-              <span className="airspeed-val" ref={speedRef}>055 KT</span>
-              <span className="airspeed-lbl" ref={statusRef}>SCROLL TO TAKE OFF</span>
+          <div className="hero-console-dock" aria-hidden="true">
+            <div className="dock-cell">
+              <small>ROUTE</small>
+              <b>RPLL → RPVM</b>
+            </div>
+            <div className="dock-cell">
+              <small>AIRSPEED</small>
+              <b className="dock-accent" ref={speedRef}>055 KT</b>
+            </div>
+            <div className="dock-cell">
+              <small>STATUS</small>
+              <b ref={statusRef}>SCROLL TO FLY</b>
             </div>
           </div>
         </div>
