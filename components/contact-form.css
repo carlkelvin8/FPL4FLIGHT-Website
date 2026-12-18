@@ -178,7 +178,7 @@
 }
 
 .bp-switch.is-selected .bp-switch-code {
-  color: var(--amber);
+  color: #cbd5e6;
 }
 
 .bp-switch strong {
@@ -385,7 +385,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--amber);
+  color: #ffffff;
 }
 
 .bp-stub-plane span {
@@ -459,16 +459,16 @@ a.bp-freq-link:hover {
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--sky);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .bp-freq-amber {
-  background: rgba(245, 185, 99, 0.14);
-  color: var(--amber);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .bp-freq-link > span:nth-child(2) {
@@ -500,7 +500,7 @@ a.bp-freq-link:hover {
 }
 
 a.bp-freq-link:hover i {
-  color: var(--sky);
+  color: #ffffff;
   transform: translate(2px, -2px);
 }
 

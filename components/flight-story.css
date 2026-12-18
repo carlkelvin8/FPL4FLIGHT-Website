@@ -262,7 +262,7 @@
   padding: 3px 8px;
   border-radius: 999px;
   background: var(--abyss);
-  color: var(--sky);
+  color: #ffffff;
 }
 
 .rpanel-cockpit .rpanel-pill b {
