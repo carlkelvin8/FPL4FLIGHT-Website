@@ -152,7 +152,7 @@
 }
 
 .fp-screen-light {
-  background: #f7f9ff;
+  background: #f7f9fc;
   padding: 12px 15px 10px;
   min-height: 528px;
 }
@@ -212,7 +212,7 @@
   background: #0d1633;
   box-shadow:
     inset 0 0 0 1.5px #1d2a52,
-    inset 1.5px 1.5px 1px rgba(107, 122, 255, 0.55);
+    inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.55);
 }
 
 .fp-sys-icons {
@@ -278,14 +278,22 @@
 .fp-metric-box {
   padding: 11px 12px;
   border-radius: 12px;
-  background: rgba(43, 43, 254, 0.16);
-  border: 1px solid rgba(107, 122, 255, 0.34);
+  background: rgba(1, 17, 57, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   margin-bottom: 12px;
 }
 
 .fp-metric-cobalt {
-  background: #2b2bfe;
-  border-color: #4f5bff;
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.fp-metric-cobalt span {
+  color: #4b5a7c;
+}
+
+.fp-metric-cobalt b {
+  color: #011139;
 }
 
 .fp-metric-box span {
@@ -307,8 +315,8 @@
   justify-content: space-between;
   padding: 11px 14px;
   border-radius: 12px;
-  background: rgba(43, 43, 254, 0.16);
-  border: 1px solid rgba(107, 122, 255, 0.34);
+  background: rgba(1, 17, 57, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   margin-bottom: 12px;
 }
 
@@ -372,8 +380,8 @@
 }
 
 .fp-channels span.is-on {
-  background: #2b2bfe;
-  color: #ffffff;
+  background: #ffffff;
+  color: #011139;
   font-weight: 700;
 }
 
@@ -404,8 +412,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #eaedff;
-  color: #2b2bfe;
+  background: #eef2f7;
+  color: #011139;
   display: grid;
   place-items: center;
   font-size: 10px;
@@ -420,7 +428,7 @@
 }
 
 .fp-stats div {
-  background: #eef1ff;
+  background: #eef2f7;
   border-radius: 10px;
   padding: 9px 0;
   text-align: center;
@@ -437,7 +445,7 @@
 .fp-stats strong {
   display: block;
   font-size: 17px;
-  color: #2b2bfe;
+  color: #011139;
 }
 
 .fp-stats div:nth-child(2) strong {
@@ -472,7 +480,7 @@
   padding: 7px 10px;
   font-size: 9px;
   font-weight: 700;
-  background: #e9edf9;
+  background: #e9edf4;
   color: #4b5a7c;
   transition: background 0.25s, color 0.25s, transform 0.25s;
 }
@@ -488,7 +496,7 @@
 
 .fp-card {
   background: #ffffff;
-  border: 1px solid #dfe5f4;
+  border: 1px solid #dce5f2;
   border-radius: 13px;
   padding: 10px;
   margin-bottom: 8px;
@@ -505,8 +513,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #eaedff;
-  color: #2b2bfe;
+  background: #eef2f7;
+  color: #011139;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -527,8 +535,8 @@
 }
 
 .fp-badge-ok {
-  background: #eaedff;
-  color: #2b2bfe;
+  background: #eef2f7;
+  color: #011139;
 }
 
 .fp-badge-draft {
@@ -546,7 +554,7 @@
 .fp-bar {
   height: 3px;
   border-radius: 99px;
-  background: #e2e7f5;
+  background: #dde6f4;
   overflow: hidden;
 }
 
@@ -554,7 +562,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #2b2bfe;
+  background: #011139;
   transform-origin: left;
   animation: fp-bar-fill 0.75s calc(var(--card-delay, 0ms) + 80ms) var(--ease) both;
 }
@@ -573,7 +581,7 @@
 }
 
 .fp-bottom span.is-active {
-  color: #2b2bfe;
+  color: #011139;
   transform: translateY(-2px);
 }
 

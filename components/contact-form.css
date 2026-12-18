@@ -73,15 +73,15 @@
 
 .bp-ticket.is-ready .bp-status-pill,
 .bp-ticket.is-dispatched .bp-status-pill {
-  background: #2b2bfe;
-  border-color: #2b2bfe;
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #011139;
 }
 
 .bp-ticket.is-ready .bp-status-dot,
 .bp-ticket.is-dispatched .bp-status-dot {
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
+  background: #011139;
+  box-shadow: 0 0 0 4px rgba(1, 17, 57, 0.18);
 }
 
 .bp-body {
@@ -146,7 +146,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 2.5px;
-  background: #2b2bfe;
+  background: #011139;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--ease);
@@ -239,7 +239,7 @@
   right: 0;
   bottom: 0;
   height: 2px;
-  background: #2b2bfe;
+  background: #011139;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s var(--ease);
