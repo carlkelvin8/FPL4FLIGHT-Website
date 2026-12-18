@@ -32,6 +32,42 @@ const bottomIcons = [
   { name: "chat", tab: null },
 ] as const;
 
+function HardwareKeys() {
+  return (
+    <>
+      <span className="hw-btn hw-action" aria-hidden="true" />
+      <span className="hw-btn hw-vol-up" aria-hidden="true" />
+      <span className="hw-btn hw-vol-dn" aria-hidden="true" />
+      <span className="hw-btn hw-power" aria-hidden="true" />
+    </>
+  );
+}
+
+function DynamicIsland() {
+  return (
+    <span className="fp-island" aria-hidden="true">
+      <span className="fp-speaker" />
+      <span className="fp-lens" />
+    </span>
+  );
+}
+
+function StatusRight({ dark = false }: { dark?: boolean }) {
+  return (
+    <span className={`fp-sys-icons${dark ? " is-dark" : ""}`} aria-hidden="true">
+      <svg width="13" height="9" viewBox="0 0 13 9" fill="currentColor">
+        <rect x="0" y="6" width="2" height="3" rx="0.6" />
+        <rect x="3.5" y="4.2" width="2" height="4.8" rx="0.6" />
+        <rect x="7" y="2.2" width="2" height="6.8" rx="0.6" />
+        <rect x="10.5" y="0" width="2" height="9" rx="0.6" />
+      </svg>
+      <span className="fp-battery">
+        <i />
+      </span>
+    </span>
+  );
+}
+
 export function ProductPreview() {
   const [active, setActive] = useState<Tab>("Forms");
   const stageRef = useRef<HTMLDivElement>(null);
@@ -69,7 +105,6 @@ export function ProductPreview() {
     window.addEventListener("resize", schedule, { passive: true });
     motion.addEventListener("change", schedule);
 
-    // Subtle 3D cockpit tilt on center interactive phone
     const center = centerPhoneRef.current;
     const onMove = (event: PointerEvent) => {
       if (!center || !motion.matches || !fine.matches) return;
@@ -117,19 +152,27 @@ export function ProductPreview() {
           style={{ "--k": -2, "--a": 2 } as React.CSSProperties}
           aria-hidden="true"
         >
-          <div className="fp-notch" />
-          <div className="fp-head">
-            <small>WEATHER &amp; NOTAMS</small>
-            <strong>RPLL · Manila</strong>
-          </div>
-          <div className="fp-metric-box">
-            <span>WIND 060/08KT</span>
-            <b>CAVOK · 1013 hPa</b>
-          </div>
-          <div className="fp-mini-list">
-            <div><b>RPVM</b><span>Mactan-Cebu · VFR</span></div>
-            <div><b>RPLB</b><span>Subic Bay · VFR</span></div>
-            <div><b>RPUH</b><span>San Jose · Active</span></div>
+          <HardwareKeys />
+          <div className="fp-screen fp-screen-dark">
+            <div className="fp-status fp-status-dark">
+              <span>09:41</span>
+              <DynamicIsland />
+              <StatusRight dark />
+            </div>
+            <div className="fp-head">
+              <small>WEATHER &amp; NOTAMS</small>
+              <strong>RPLL · Manila</strong>
+            </div>
+            <div className="fp-metric-box">
+              <span>WIND 060/08KT</span>
+              <b>CAVOK · 1013 hPa</b>
+            </div>
+            <div className="fp-mini-list">
+              <div><b>RPVM</b><span>Mactan-Cebu · VFR</span></div>
+              <div><b>RPLB</b><span>Subic Bay · VFR</span></div>
+              <div><b>RPUH</b><span>San Jose · Active</span></div>
+            </div>
+            <div className="fp-home fp-home-dark" />
           </div>
         </div>
 
@@ -139,26 +182,34 @@ export function ProductPreview() {
           style={{ "--k": -1, "--a": 1 } as React.CSSProperties}
           aria-hidden="true"
         >
-          <div className="fp-notch" />
-          <div className="fp-head">
-            <small>DIGITAL FORM</small>
-            <strong>CAAP ATS 2019-1</strong>
-          </div>
-          <div className="fp-route-card">
-            <div>
-              <small>DEP</small>
-              <b>RPLL</b>
+          <HardwareKeys />
+          <div className="fp-screen fp-screen-dark">
+            <div className="fp-status fp-status-dark">
+              <span>09:41</span>
+              <DynamicIsland />
+              <StatusRight dark />
             </div>
-            <span>→</span>
-            <div>
-              <small>DEST</small>
-              <b>RPVM</b>
+            <div className="fp-head">
+              <small>DIGITAL FORM</small>
+              <strong>CAAP ATS 2019-1</strong>
             </div>
-          </div>
-          <div className="fp-mini-list">
-            <div><b>Aircraft</b><span>RP-C1842 · C172</span></div>
-            <div><b>Offline Sync</b><span>Saved on device</span></div>
-            <div><b>Signature</b><span>Captured ✓</span></div>
+            <div className="fp-route-card">
+              <div>
+                <small>DEP</small>
+                <b>RPLL</b>
+              </div>
+              <span>→</span>
+              <div>
+                <small>DEST</small>
+                <b>RPVM</b>
+              </div>
+            </div>
+            <div className="fp-mini-list">
+              <div><b>Aircraft</b><span>RP-C1842 · C172</span></div>
+              <div><b>Offline Sync</b><span>Saved on device</span></div>
+              <div><b>Signature</b><span>Captured ✓</span></div>
+            </div>
+            <div className="fp-home fp-home-dark" />
           </div>
         </div>
 
@@ -168,70 +219,73 @@ export function ProductPreview() {
           ref={centerPhoneRef}
           style={{ "--k": 0, "--a": 0 } as React.CSSProperties}
         >
-          <div className="fp-status">
-            <span>09:41</span>
-            <span className="fp-island" />
-            <span>5G ▮▮▮</span>
-          </div>
-          <div className="fp-center-head">
-            <div>
-              <small>YOUR DIGITAL FLIGHT DECK</small>
-              <h3>{active}</h3>
+          <HardwareKeys />
+          <div className="fp-screen fp-screen-light">
+            <div className="fp-status">
+              <span>09:41</span>
+              <DynamicIsland />
+              <StatusRight />
             </div>
-            <span className="fp-avatar">PF</span>
-          </div>
-          <div className="fp-stats">
-            <div><strong>03</strong><span>Documents</span></div>
-            <div><strong>02</strong><span>Completed</span></div>
-            <div><strong>01</strong><span>In progress</span></div>
-          </div>
-          <div className="fp-tabs" role="tablist" aria-label="Explore the app preview">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                id={`tab-${tab}`}
-                role="tab"
-                type="button"
-                aria-selected={active === tab}
-                aria-controls="preview-panel"
-                onClick={() => setActive(tab)}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-          <div id="preview-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="fp-panel">
-            {content[active].map((item, index) => (
-              <div
-                className="fp-card"
-                key={`${active}-${item.title}`}
-                style={{ "--card-delay": `${index * 70}ms` } as React.CSSProperties}
-              >
-                <div className="fp-card-top">
-                  <span className="fp-doc-ic">
-                    <Icon name={active === "Flights" ? "plane" : active === "Logbook" ? "book" : "forms"} size={15} />
-                  </span>
-                  <strong>{item.title}</strong>
-                  <span className={item.progress === 100 ? "fp-badge-ok" : "fp-badge-draft"}>{item.status}</span>
-                </div>
-                <p>{item.detail}</p>
-                <div className="fp-bar">
-                  <span style={{ width: `${item.progress}%` }} />
-                </div>
+            <div className="fp-center-head">
+              <div>
+                <small>YOUR DIGITAL FLIGHT DECK</small>
+                <h3>{active}</h3>
               </div>
-            ))}
+              <span className="fp-avatar">PF</span>
+            </div>
+            <div className="fp-stats">
+              <div><strong>03</strong><span>Documents</span></div>
+              <div><strong>02</strong><span>Completed</span></div>
+              <div><strong>01</strong><span>In progress</span></div>
+            </div>
+            <div className="fp-tabs" role="tablist" aria-label="Explore the app preview">
+              {tabs.map((tab) => (
+                <button
+                  key={tab}
+                  id={`tab-${tab}`}
+                  role="tab"
+                  type="button"
+                  aria-selected={active === tab}
+                  aria-controls="preview-panel"
+                  onClick={() => setActive(tab)}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+            <div id="preview-panel" role="tabpanel" aria-labelledby={`tab-${active}`} className="fp-panel">
+              {content[active].map((item, index) => (
+                <div
+                  className="fp-card"
+                  key={`${active}-${item.title}`}
+                  style={{ "--card-delay": `${index * 70}ms` } as React.CSSProperties}
+                >
+                  <div className="fp-card-top">
+                    <span className="fp-doc-ic">
+                      <Icon name={active === "Flights" ? "plane" : active === "Logbook" ? "book" : "forms"} size={14} />
+                    </span>
+                    <strong>{item.title}</strong>
+                    <span className={item.progress === 100 ? "fp-badge-ok" : "fp-badge-draft"}>{item.status}</span>
+                  </div>
+                  <p>{item.detail}</p>
+                  <div className="fp-bar">
+                    <span style={{ width: `${item.progress}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="fp-bottom">
+              {bottomIcons.map((item) => (
+                <span
+                  key={item.name}
+                  className={item.tab === active ? "is-active" : undefined}
+                >
+                  <Icon name={item.name} size={17} />
+                </span>
+              ))}
+            </div>
+            <div className="fp-home" />
           </div>
-          <div className="fp-bottom">
-            {bottomIcons.map((item) => (
-              <span
-                key={item.name}
-                className={item.tab === active ? "is-active" : undefined}
-              >
-                <Icon name={item.name} size={18} />
-              </span>
-            ))}
-          </div>
-          <div className="fp-home" />
         </div>
 
         {/* Near-right phone: Pilot Logbook */}
@@ -240,19 +294,27 @@ export function ProductPreview() {
           style={{ "--k": 1, "--a": 1 } as React.CSSProperties}
           aria-hidden="true"
         >
-          <div className="fp-notch" />
-          <div className="fp-head">
-            <small>PILOT LOGBOOK</small>
-            <strong>Flight Records</strong>
-          </div>
-          <div className="fp-metric-box fp-metric-amber">
-            <span>RECENT ENTRY</span>
-            <b>1.8 HRS · PIC</b>
-          </div>
-          <div className="fp-mini-list">
-            <div><b>RPLL → RPLB</b><span>1.2 hrs · Signed</span></div>
-            <div><b>RPLB → RPLL</b><span>1.1 hrs · Signed</span></div>
-            <div><b>Aircraft Log</b><span>Auto-linked</span></div>
+          <HardwareKeys />
+          <div className="fp-screen fp-screen-dark">
+            <div className="fp-status fp-status-dark">
+              <span>09:41</span>
+              <DynamicIsland />
+              <StatusRight dark />
+            </div>
+            <div className="fp-head">
+              <small>PILOT LOGBOOK</small>
+              <strong>Flight Records</strong>
+            </div>
+            <div className="fp-metric-box fp-metric-cobalt">
+              <span>RECENT ENTRY</span>
+              <b>1.8 HRS · PIC</b>
+            </div>
+            <div className="fp-mini-list">
+              <div><b>RPLL → RPLB</b><span>1.2 hrs · Signed</span></div>
+              <div><b>RPLB → RPLL</b><span>1.1 hrs · Signed</span></div>
+              <div><b>Aircraft Log</b><span>Auto-linked</span></div>
+            </div>
+            <div className="fp-home fp-home-dark" />
           </div>
         </div>
 
@@ -262,20 +324,28 @@ export function ProductPreview() {
           style={{ "--k": 2, "--a": 2 } as React.CSSProperties}
           aria-hidden="true"
         >
-          <div className="fp-notch" />
-          <div className="fp-head">
-            <small>COMMUNITY</small>
-            <strong>Pilot Channels</strong>
-          </div>
-          <div className="fp-channels">
-            <span className="is-on"># flight-ops</span>
-            <span># weather-ph</span>
-            <span># general</span>
-            <span># training</span>
-          </div>
-          <div className="fp-mini-list">
-            <div><b>Plaridel Ramp</b><span>CAVOK this morning</span></div>
-            <div><b>Subic Ops</b><span>Runway 07 active</span></div>
+          <HardwareKeys />
+          <div className="fp-screen fp-screen-dark">
+            <div className="fp-status fp-status-dark">
+              <span>09:41</span>
+              <DynamicIsland />
+              <StatusRight dark />
+            </div>
+            <div className="fp-head">
+              <small>COMMUNITY</small>
+              <strong>Pilot Channels</strong>
+            </div>
+            <div className="fp-channels">
+              <span className="is-on"># flight-ops</span>
+              <span># weather-ph</span>
+              <span># general</span>
+              <span># training</span>
+            </div>
+            <div className="fp-mini-list">
+              <div><b>Plaridel Ramp</b><span>CAVOK this morning</span></div>
+              <div><b>Subic Ops</b><span>Runway 07 active</span></div>
+            </div>
+            <div className="fp-home fp-home-dark" />
           </div>
         </div>
       </div>
