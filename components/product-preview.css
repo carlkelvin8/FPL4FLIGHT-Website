@@ -157,9 +157,9 @@
   min-height: 528px;
 }
 
-.fp-screen-dark {
-  background: #011139;
-  color: #edf2ff;
+.fp-screen-side {
+  background: #f7f9fc;
+  color: #011139;
   padding: 12px 15px 10px;
   min-height: 472px;
 }
@@ -257,13 +257,14 @@
   background: currentColor;
 }
 
-/* Side Phone Content */
+/* Side Phone Content — Crisp White Screen with Bold #011139 Ink */
 .fp-head small {
   display: block;
   font-family: var(--font-mono);
   font-size: 8.5px;
+  font-weight: 700;
   letter-spacing: 0.12em;
-  color: #d4dcf2;
+  color: #4b5a7c;
   margin-bottom: 4px;
 }
 
@@ -271,36 +272,28 @@
   display: block;
   font-size: 17px;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: #011139;
   margin-bottom: 14px;
 }
 
 .fp-metric-box {
   padding: 11px 12px;
   border-radius: 12px;
-  background: rgba(1, 17, 57, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: #011139;
+  border: 1px solid #011139;
   margin-bottom: 12px;
 }
 
 .fp-metric-cobalt {
-  background: #ffffff;
-  border-color: #ffffff;
-}
-
-.fp-metric-cobalt span {
-  color: #4b5a7c;
-}
-
-.fp-metric-cobalt b {
-  color: #011139;
+  background: #011139;
+  border-color: #011139;
 }
 
 .fp-metric-box span {
   display: block;
   font-family: var(--font-mono);
   font-size: 8.5px;
-  color: #d4dcf2;
+  color: #cfd8eb;
   margin-bottom: 3px;
 }
 
@@ -315,8 +308,8 @@
   justify-content: space-between;
   padding: 11px 14px;
   border-radius: 12px;
-  background: rgba(1, 17, 57, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: #011139;
+  border: 1px solid #011139;
   margin-bottom: 12px;
 }
 
@@ -324,7 +317,7 @@
   display: block;
   font-family: var(--font-mono);
   font-size: 8.5px;
-  color: #d4dcf2;
+  color: #cfd8eb;
 }
 
 .fp-route-card b {
@@ -346,21 +339,21 @@
 .fp-mini-list div {
   padding: 9px 11px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid #dce3ee;
 }
 
 .fp-mini-list b {
   display: block;
   font-size: 11px;
-  color: #f4f6ff;
+  color: #011139;
   margin-bottom: 2px;
 }
 
 .fp-mini-list span {
   display: block;
   font-size: 9.5px;
-  color: #9aa7cc;
+  color: #4b5a7c;
 }
 
 .fp-channels {
@@ -375,13 +368,14 @@
   font-size: 9.5px;
   padding: 5px 9px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #cfd8f5;
+  background: #e9edf4;
+  color: #011139;
+  font-weight: 600;
 }
 
 .fp-channels span.is-on {
-  background: #ffffff;
-  color: #011139;
+  background: #011139;
+  color: #ffffff;
   font-weight: 700;
 }
 

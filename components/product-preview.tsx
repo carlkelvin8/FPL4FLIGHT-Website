@@ -153,11 +153,11 @@ export function ProductPreview() {
           aria-hidden="true"
         >
           <HardwareKeys />
-          <div className="fp-screen fp-screen-dark">
-            <div className="fp-status fp-status-dark">
+          <div className="fp-screen fp-screen-side">
+            <div className="fp-status">
               <span>09:41</span>
               <DynamicIsland />
-              <StatusRight dark />
+              <StatusRight />
             </div>
             <div className="fp-head">
               <small>WEATHER &amp; NOTAMS</small>
@@ -172,7 +172,7 @@ export function ProductPreview() {
               <div><b>RPLB</b><span>Subic Bay · VFR</span></div>
               <div><b>RPUH</b><span>San Jose · Active</span></div>
             </div>
-            <div className="fp-home fp-home-dark" />
+            <div className="fp-home" />
           </div>
         </div>
 
@@ -183,11 +183,11 @@ export function ProductPreview() {
           aria-hidden="true"
         >
           <HardwareKeys />
-          <div className="fp-screen fp-screen-dark">
-            <div className="fp-status fp-status-dark">
+          <div className="fp-screen fp-screen-side">
+            <div className="fp-status">
               <span>09:41</span>
               <DynamicIsland />
-              <StatusRight dark />
+              <StatusRight />
             </div>
             <div className="fp-head">
               <small>DIGITAL FORM</small>
@@ -209,7 +209,7 @@ export function ProductPreview() {
               <div><b>Offline Sync</b><span>Saved on device</span></div>
               <div><b>Signature</b><span>Captured ✓</span></div>
             </div>
-            <div className="fp-home fp-home-dark" />
+            <div className="fp-home" />
           </div>
         </div>
 
@@ -295,11 +295,11 @@ export function ProductPreview() {
           aria-hidden="true"
         >
           <HardwareKeys />
-          <div className="fp-screen fp-screen-dark">
-            <div className="fp-status fp-status-dark">
+          <div className="fp-screen fp-screen-side">
+            <div className="fp-status">
               <span>09:41</span>
               <DynamicIsland />
-              <StatusRight dark />
+              <StatusRight />
             </div>
             <div className="fp-head">
               <small>PILOT LOGBOOK</small>
@@ -314,7 +314,7 @@ export function ProductPreview() {
               <div><b>RPLB → RPLL</b><span>1.1 hrs · Signed</span></div>
               <div><b>Aircraft Log</b><span>Auto-linked</span></div>
             </div>
-            <div className="fp-home fp-home-dark" />
+            <div className="fp-home" />
           </div>
         </div>
 
@@ -325,11 +325,11 @@ export function ProductPreview() {
           aria-hidden="true"
         >
           <HardwareKeys />
-          <div className="fp-screen fp-screen-dark">
-            <div className="fp-status fp-status-dark">
+          <div className="fp-screen fp-screen-side">
+            <div className="fp-status">
               <span>09:41</span>
               <DynamicIsland />
-              <StatusRight dark />
+              <StatusRight />
             </div>
             <div className="fp-head">
               <small>COMMUNITY</small>
@@ -345,7 +345,7 @@ export function ProductPreview() {
               <div><b>Plaridel Ramp</b><span>CAVOK this morning</span></div>
               <div><b>Subic Ops</b><span>Runway 07 active</span></div>
             </div>
-            <div className="fp-home fp-home-dark" />
+            <div className="fp-home" />
           </div>
         </div>
       </div>
