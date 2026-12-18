@@ -26,7 +26,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 0;
 }
 
 body {
@@ -191,13 +191,13 @@ p {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--amber);
+  color: #ffffff;
   min-width: 34px;
   text-align: center;
 }
 
 .flight-rail[data-rail-theme="light"] .flight-rail-alt {
-  color: var(--sky-deep);
+  color: #011139;
 }
 
 .flight-rail-track {
@@ -303,7 +303,7 @@ p {
   position: relative;
   border-radius: var(--sheet-r) var(--sheet-r) 0 0;
   margin-top: calc(-1 * var(--sheet-r));
-  scroll-margin-top: 16px;
+  scroll-margin-top: 0;
 }
 
 .sheet-dark {
@@ -552,7 +552,7 @@ p {
 
 /* Platform Sheet & Bento Grid */
 .platform-sheet {
-  z-index: 3;
+  z-index: 4;
 }
 
 .bento-grid {
@@ -690,7 +690,7 @@ p {
 
 /* Company Sheet */
 .company-sheet {
-  z-index: 4;
+  z-index: 5;
   background: var(--abyss);
   color: #f1f6fc;
 }
@@ -781,7 +781,7 @@ p {
 
 /* Support Sheet: FAQ & Contact */
 .support-sheet {
-  z-index: 5;
+  z-index: 6;
 }
 
 .faq-layout {
@@ -858,6 +858,7 @@ summary::-webkit-details-marker {
 
 .contact-wrap {
   padding-top: clamp(56px, 6vw, 88px);
+  scroll-margin-top: 96px;
 }
 
 .dispatch-shell {
@@ -1194,7 +1195,7 @@ a.channel-card:hover .channel-arrow {
 
 /* Arrival Footer */
 .arrival-footer {
-  z-index: 6;
+  z-index: 7;
   background: var(--abyss);
   color: #f1f6fc;
   padding-block: clamp(64px, 8vw, 110px) 30px;
@@ -1309,42 +1310,35 @@ a.channel-card:hover .channel-arrow {
   color: #b9c4e6;
 }
 
-/* Scroll reveals & hover craft */
+/* Scroll reveals & hover craft — GPU-only, zero blur lag */
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     transition:
-      opacity 0.9s var(--reveal-delay, 0ms) var(--ease),
-      transform 1.05s var(--reveal-delay, 0ms) var(--ease),
-      filter 0.9s var(--reveal-delay, 0ms) var(--ease);
+      opacity 0.55s var(--reveal-delay, 0ms) var(--ease),
+      transform 0.65s var(--reveal-delay, 0ms) var(--ease);
   }
 
   [data-reveal="pending"] {
     opacity: 0;
-    transform: translate3d(0, 52px, 0) scale(0.96);
-    filter: blur(6px);
+    transform: translate3d(0, 28px, 0) scale(0.98);
   }
 
   .section-head[data-reveal="pending"],
   .company-left[data-reveal="pending"],
   .faq-left[data-reveal="pending"] {
     opacity: 0;
-    transform: translate3d(0, 64px, 0) skewY(3deg);
-    transform-origin: 0 0;
-    filter: blur(8px);
+    transform: translate3d(0, 32px, 0);
   }
 
   .bento-card[data-reveal="pending"],
   .pillar-card[data-reveal="pending"] {
     opacity: 0;
-    transform: perspective(1000px) translate3d(0, 60px, 0) rotateX(-12deg) scale(0.94);
-    transform-origin: 50% 100%;
-    filter: blur(6px);
+    transform: translate3d(0, 32px, 0) scale(0.97);
   }
 
   [data-reveal="visible"] {
     opacity: 1;
     transform: none;
-    filter: none;
   }
 
   .bento-card:hover .bento-icon {
@@ -1521,9 +1515,17 @@ a.channel-card:hover .channel-arrow {
   font-size: 13px;
   line-height: 1.5;
   color: #52637a;
+  transition: color 0.25s, transform 0.3s var(--ease);
 }
 
-.legal-sidebar nav a:hover {
+.legal-sidebar nav a:hover,
+.legal-sidebar nav a[data-active="true"] {
+  color: var(--sky-deep);
+  font-weight: 700;
+  transform: translateX(4px);
+}
+
+.legal-sidebar nav a[data-active="true"] > span {
   color: var(--sky-deep);
 }
 
