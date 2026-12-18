@@ -205,7 +205,7 @@
   grid-template-columns: repeat(3, auto);
   border-radius: 14px;
   background: rgba(1, 17, 57, 0.86);
-  border: 1px solid rgba(107, 122, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   backdrop-filter: blur(12px);
   overflow: hidden;
   flex-shrink: 0;
@@ -217,7 +217,7 @@
 }
 
 .dock-cell + .dock-cell {
-  border-left: 1px solid rgba(107, 122, 255, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .dock-cell small {
@@ -292,8 +292,8 @@
 }
 
 @keyframes hud-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(43, 43, 254, 0.34); }
-  50% { box-shadow: 0 0 0 10px rgba(43, 43, 254, 0); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(1, 17, 57, 0.34); }
+  50% { box-shadow: 0 0 0 10px rgba(1, 17, 57, 0); }
 }
 
 @media (max-width: 1080px) {

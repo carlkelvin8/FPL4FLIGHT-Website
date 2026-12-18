@@ -52,7 +52,7 @@
 }
 
 .splash-ring-sweep {
-  stroke: #2b2bfe;
+  stroke: #ffffff;
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 340;
@@ -96,21 +96,22 @@
 }
 
 .splash-four {
-  color: #2b2bfe;
+  color: #ffffff;
+  opacity: 0.55;
 }
 
 .splash-bar {
   width: 164px;
   height: 2.5px;
   border-radius: 99px;
-  background: rgba(148, 197, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
   overflow: hidden;
 }
 
 .splash-bar > span {
   display: block;
   height: 100%;
-  background: #2b2bfe;
+  background: #ffffff;
   transform-origin: left;
   animation: splash-bar-fill 1.12s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
