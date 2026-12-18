@@ -1,16 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import "./departure-hero.css";
 
-const COMPASS_TICKS = ["320", "330", "340", "350", "N", "010", "020", "030", "040", "050", "060"];
-
-function clamp(v: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, v));
-}
+const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 export function DepartureHero() {
-  const [takeoff, setTakeoff] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const speedRef = useRef<HTMLSpanElement>(null);
   const statusRef = useRef<HTMLSpanElement>(null);
@@ -179,35 +174,18 @@ export function DepartureHero() {
     };
   }, []);
 
-  function handleReplay() {
-    setTakeoff((v) => v + 1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
   return (
     <section className="departure" id="top" ref={sectionRef} aria-labelledby="departure-title">
       <div className="departure-sticky">
         <div className="departure-sky" aria-hidden="true">
-          <div key={takeoff} className="departure-camera" />
+          <div className="departure-camera" />
           <div className="departure-atmosphere" />
           <div className="departure-speedlines" />
         </div>
 
-        {/* Cockpit compass heading tape driven by scroll */}
-        <div className="departure-compass" aria-hidden="true">
-          <div className="departure-compass-track">
-            {COMPASS_TICKS.map((tick) => (
-              <span key={tick} className={tick === "N" ? "is-cardinal" : undefined}>
-                {tick}
-              </span>
-            ))}
-          </div>
-          <span className="departure-compass-caret" />
-        </div>
-
         {/* 3D Scroll-Takeoff Aircraft Layer */}
         <div className="hero-aircraft-stage" aria-hidden="true">
-          <div className="hero-aircraft-flight" key={`plane-${takeoff}`}>
+          <div className="hero-aircraft-flight">
             <div className="hero-aircraft-hover">
               {/* Tapered luminous wingtip vortex contrails aligned to both winglets */}
               <span className="aircraft-contrail contrail-upper" />
@@ -230,7 +208,7 @@ export function DepartureHero() {
         </div>
 
         <div className="container departure-inner">
-          <div className="departure-lead" key={`copy-${takeoff}`}>
+          <div className="departure-lead">
             <div className="hero-telemetry">
               <span className="telemetry-dot" />
               <span>Philippine Aviation Workspace</span>
@@ -259,13 +237,6 @@ export function DepartureHero() {
                   <i>↗</i>
                 </span>
               </a>
-              <button
-                className="departure-replay"
-                type="button"
-                onClick={handleReplay}
-              >
-                <span aria-hidden="true">↺</span> Replay takeoff
-              </button>
             </div>
           </div>
 

@@ -31,41 +31,20 @@
 .departure-camera {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 74% 38%, rgba(56, 189, 248, 0.18), transparent 50%),
-    linear-gradient(96deg, rgba(7, 17, 30, 0.94) 16%, rgba(7, 17, 30, 0.62) 50%, rgba(7, 17, 30, 0.18) 100%),
-    linear-gradient(0deg, rgba(7, 17, 30, 0.96) 5%, rgba(7, 17, 30, 0.12) 45%, rgba(7, 17, 30, 0.56) 100%),
-    url("/wing-over-clouds.webp") center 50% / cover;
+  background: url("/hero-sky-clouds.webp") center 58% / cover;
 }
 
 .departure-atmosphere {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 62% 40% at 76% 32%, rgba(245, 185, 99, 0.16), transparent 65%),
-    radial-gradient(ellipse 55% 48% at 22% 82%, rgba(56, 189, 248, 0.12), transparent 70%);
-  opacity: calc(0.92 - var(--takeoff-p, 0) * 0.35);
+  background: rgba(1, 17, 57, 0.54);
   pointer-events: none;
 }
 
-/* Subtle diagonal wind-shear streaks that appear during takeoff acceleration */
-.departure-speedlines {
-  position: absolute;
-  inset: -20%;
-  background: repeating-linear-gradient(
-    -24deg,
-    transparent 0 82px,
-    rgba(186, 230, 253, 0.045) 82px 83.5px,
-    transparent 83.5px 164px
-  );
-  opacity: calc(var(--trail-p, 0) * 0.9);
-  transform: translate3d(
-    calc(var(--takeoff-p, 0) * 150px),
-    calc(var(--takeoff-p, 0) * 72px),
-    0
-  );
-  pointer-events: none;
-  will-change: transform, opacity;
+.departure-speedlines,
+.aircraft-glow,
+.hero-cloud-veil {
+  display: none;
 }
 
 /* Cockpit compass heading tape */
@@ -127,9 +106,9 @@
 
 .hero-aircraft-flight {
   position: absolute;
-  right: clamp(-56px, -2vw, 16px);
-  top: 52%;
-  width: clamp(390px, 44vw, 680px);
+  right: clamp(18px, 3.2vw, 64px);
+  top: 47%;
+  width: clamp(410px, 46vw, 720px);
   transform-origin: 48% 50%;
   transform:
     translate3d(
@@ -161,36 +140,16 @@
   user-select: none;
 }
 
-.aircraft-glow {
-  position: absolute;
-  inset: 14% 16% 18% 14%;
-  z-index: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 44% 42%,
-    rgba(245, 185, 99, 0.2),
-    rgba(56, 189, 248, 0.22) 48%,
-    transparent 74%
-  );
-  filter: blur(32px);
-  opacity: calc(0.42 + var(--trail-p, 0) * 0.58);
-}
-
-/* Tapered luminous wingtip vortex contrails aligned to both winglets */
+/* Crisp wingtip contrails aligned to both winglets */
 .aircraft-contrail {
   position: absolute;
   z-index: 1;
-  height: 2.5px;
+  height: 2px;
   border-radius: 99px;
-  background: linear-gradient(
-    90deg,
-    rgba(248, 251, 255, 0.88) 0%,
-    rgba(186, 230, 253, 0.52) 28%,
-    rgba(56, 189, 248, 0) 100%
-  );
-  filter: blur(1.6px);
+  background: rgba(255, 255, 255, 0.55);
+  filter: blur(1px);
   transform-origin: left center;
-  opacity: calc(var(--trail-p, 0) * 0.82);
+  opacity: calc(var(--trail-p, 0) * 0.75);
   transform: rotate(21deg) scaleX(calc(0.1 + var(--trail-p, 0) * 1.15));
   will-change: transform, opacity;
 }
@@ -236,8 +195,8 @@
 
 .departure-lead {
   align-self: center;
-  max-width: 580px;
-  padding-bottom: 28px;
+  max-width: 680px;
+  padding-bottom: 24px;
   transform: translate3d(0, calc(var(--takeoff-p, 0) * -46px), 0)
     scale(calc(1 - var(--takeoff-p, 0) * 0.08));
   opacity: calc(1 - var(--takeoff-p, 0) * 1.28);
@@ -281,16 +240,17 @@
 
 .departure h1 {
   margin: 0;
-  font-size: clamp(50px, 7.2vw, 108px);
-  line-height: 0.96;
+  font-size: clamp(44px, 5.4vw, 84px);
+  line-height: 1.02;
   font-weight: 750;
-  letter-spacing: -0.052em;
+  letter-spacing: -0.048em;
   color: #f8fbff;
 }
 
 .hero-line {
   display: block;
   overflow: clip;
+  white-space: nowrap;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
 }
@@ -300,10 +260,7 @@
 }
 
 .hero-line-accent > span {
-  background: linear-gradient(100deg, #ffffff 15%, #bae6fd 60%, #f5b963 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #6b7aff;
 }
 
 .hero-sub {
@@ -319,37 +276,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-}
-
-.departure-replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 46px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(186, 230, 253, 0.2);
-  background: rgba(13, 28, 48, 0.56);
-  color: #cbd9ea;
-  font-size: 13px;
-  font-weight: 500;
-  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.35s var(--ease);
-}
-
-.departure-replay span {
-  font-size: 16px;
-  transition: transform 0.5s var(--ease);
-}
-
-.departure-replay:hover {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #fff;
-  transform: translateY(-2px);
-}
-
-.departure-replay:hover span {
-  transform: rotate(-180deg);
 }
 
 .departure-bottom {
@@ -505,12 +431,15 @@
 
 @media (max-width: 1180px) {
   .hero-aircraft-flight {
-    width: clamp(330px, 42vw, 500px);
-    right: -42px;
+    width: clamp(340px, 43vw, 520px);
+    right: 12px;
   }
 }
 
 @media (max-width: 860px) {
+  .hero-line {
+    white-space: normal;
+  }
   .departure {
     min-height: 100svh;
   }
@@ -553,7 +482,6 @@
   .departure-sticky {
     position: relative;
   }
-  .departure-replay,
   .departure-compass,
   .departure-airspeed,
   .aircraft-contrail,
