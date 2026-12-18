@@ -32,13 +32,18 @@
 }
 
 .runway-kicker {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #2b2bfe;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--sky);
-  margin-bottom: 10px;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  margin-bottom: 12px;
 }
 
 .runway-head h2 {
@@ -188,7 +193,7 @@
   font-family: var(--font-mono);
   font-size: 28px;
   font-weight: 800;
-  color: rgba(186, 230, 253, 0.45);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .rpanel-rail-code {
@@ -196,14 +201,14 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.22em;
-  color: var(--amber);
+  color: #ffffff;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
 
 .rpanel-rail-phase {
   font-size: 11px;
-  color: #7c97b6;
+  color: #c9d3f0;
   text-align: center;
 }
 
@@ -302,7 +307,7 @@
 }
 
 .rpanel-cockpit .rpanel-text p {
-  color: #b4c8df;
+  color: #d8e0f5;
 }
 
 /* Embedded Aviation Artifacts */
@@ -415,7 +420,7 @@
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.09em;
-  color: #939eff;
+  color: #ffffff;
   margin-bottom: 4px;
 }
 
@@ -426,7 +431,7 @@
 }
 
 .art-sig-path {
-  stroke: #8d99ff;
+  stroke: #ffffff;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
