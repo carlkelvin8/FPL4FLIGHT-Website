@@ -11,6 +11,7 @@ const REVEAL_SELECTOR = [
   ".faq-left",
   ".faq-list details",
   ".dispatch-shell",
+  ".bp-ticket",
   ".channel-card",
   ".arrival-directory > *",
 ].join(", ");
