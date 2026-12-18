@@ -1,0 +1,259 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: #fff;
+}
+.brandPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 44px 56px 32px;
+  color: #fff;
+  background: radial-gradient(ellipse at 85% 65%, #1c4275 0%, #132e55 42%, #102444 80%);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  width: fit-content;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border-radius: 12px;
+}
+.brandSubtitle {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #adc0dc;
+}
+.brandContent {
+  position: relative;
+  flex: 1;
+  padding-top: clamp(60px, 10vh, 110px);
+}
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b8ceea;
+  font-size: 13px;
+}
+.sectionLabel > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8bd3f6;
+}
+.brandContent h2 {
+  position: relative;
+  z-index: 1;
+  margin: 23px 0 20px;
+  font-size: clamp(38px, 3.7vw, 60px);
+  font-weight: 550;
+  line-height: 1.12;
+  letter-spacing: -2.4px;
+}
+.brandContent > p {
+  position: relative;
+  z-index: 1;
+  max-width: 330px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #b8cbe5;
+}
+.flightPath {
+  display: block;
+  width: calc(100% + 112px);
+  max-width: none;
+  height: 310px;
+  margin: -5px -56px -5px;
+}
+.brandFooter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 23px;
+  font-size: 12px;
+  color: #adc0dc;
+}
+.signInPanel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 43px 48px 28px;
+}
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+}
+.accessBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #475569;
+  background: #f5f7fb;
+  padding: 7px 11px;
+  border: 1px solid #e8edf4;
+  border-radius: 6px;
+}
+.accessBadge > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #416bc2;
+}
+.backLink {
+  color: #64748b;
+}
+.backLink span {
+  margin-left: 5px;
+}
+.backLink:hover,
+.footer a:hover {
+  color: #1d4ed8;
+}
+.formWrap {
+  width: 100%;
+  max-width: 380px;
+  margin: auto;
+  padding: 64px 0;
+}
+.formIcon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 26px;
+  color: #315caa;
+  background: #f0f5ff;
+  border: 1px solid #dfe9fc;
+  border-radius: 14px;
+}
+.formWrap h1 {
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -1.25px;
+  line-height: 1.2;
+  color: #152641;
+}
+.intro {
+  margin: 12px 0 34px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.accessNote {
+  margin-top: 30px;
+  text-align: center;
+}
+.noteLine {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: #dce4ee;
+  margin: 0 auto 20px;
+}
+.accessNote p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #64748b;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 11px;
+  color: #64748b;
+}
+.footer > div {
+  display: flex;
+  gap: 20px;
+}
+.loading {
+  min-height: 250px;
+  color: #64748b;
+  font-size: 14px;
+}
+.page a:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+@media (min-width: 1500px) {
+  .brandPanel {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+  .flightPath {
+    width: calc(100% + 160px);
+    height: 360px;
+    margin-left: -80px;
+    margin-right: -80px;
+  }
+}
+@media (max-width: 1000px) {
+  .brandPanel {
+    padding: 32px;
+  }
+  .brandContent h2 {
+    font-size: 40px;
+    letter-spacing: -1.5px;
+  }
+  .flightPath {
+    width: calc(100% + 64px);
+    margin-left: -32px;
+    margin-right: -32px;
+  }
+  .signInPanel {
+    padding: 34px 32px 26px;
+  }
+}
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brandPanel {
+    padding: 22px 24px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .logo {
+    width: 42px;
+    height: 42px;
+  }
+  .brandContent,
+  .brandFooter {
+    display: none;
+  }
+  .signInPanel {
+    padding: 24px;
+    min-height: calc(100svh - 92px);
+  }
+  .formWrap {
+    padding: 44px 0;
+  }
+  .formWrap h1 {
+    font-size: 32px;
+  }
+  .formIcon {
+    margin-bottom: 22px;
+  }
+}
