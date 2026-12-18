@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DepartureHero } from "../components/departure-hero";
+import { FlightCursor } from "../components/flight-cursor";
 import { FlightStory } from "../components/flight-story";
+import { LaunchSplash } from "../components/launch-splash";
 import { ManifestoStatement } from "../components/manifesto-statement";
 import { ProductPreview } from "../components/product-preview";
 import { ContactForm } from "../components/contact-form";
@@ -89,6 +91,8 @@ const faqs = [
 export default function Home() {
   return (
     <>
+      <FlightCursor />
+      <LaunchSplash />
       <SiteMotion />
       <a className="skip-link" href="#main">
         Skip to content
@@ -262,61 +266,7 @@ export default function Home() {
           <div className="container contact-divider" />
 
           <div className="container section contact-wrap" id="contact">
-            <div className="dispatch-shell">
-              <div className="dispatch-panel contact-copy">
-                <div className="dispatch-grid-bg" aria-hidden="true" />
-                <div className="dispatch-top-bar">
-                  <span className="kicker-tag kicker-dark">Let’s connect</span>
-                  <span className="dispatch-coords">14°53′N 120°51′E</span>
-                </div>
-
-                <h2>Your next chapter starts here.</h2>
-                <p className="dispatch-lead">
-                  Looking for app access, flight school onboarding, or a cleaner workflow for your aviation team? Reach our flight deck directly.
-                </p>
-
-                <div className="dispatch-channels">
-                  <a className="channel-card" href={`mailto:${supportEmail}`}>
-                    <span className="channel-ic">
-                      <Icon name="mail" size={18} />
-                    </span>
-                    <span className="channel-meta">
-                      <small>EMAIL DISPATCH</small>
-                      <strong>{supportEmail}</strong>
-                    </span>
-                    <span className="channel-arrow" aria-hidden="true">↗</span>
-                  </a>
-
-                  <a className="channel-card" href="tel:+639223839052">
-                    <span className="channel-ic">
-                      <Icon name="compass" size={18} />
-                    </span>
-                    <span className="channel-meta">
-                      <small>DIRECT LINE</small>
-                      <strong>0922 383 9052</strong>
-                    </span>
-                    <span className="channel-arrow" aria-hidden="true">↗</span>
-                  </a>
-
-                  <div className="channel-card channel-card-static">
-                    <span className="channel-ic">
-                      <Icon name="plane" size={18} />
-                    </span>
-                    <span className="channel-meta">
-                      <small>BASE · PLARIDEL</small>
-                      <strong>Brgy. Agnaya, Plaridel, Bulacan</strong>
-                    </span>
-                  </div>
-                </div>
-
-                <div className="dispatch-status-foot">
-                  <span className="live-dot" />
-                  <span>For pilots. For flight schools. For the journey.</span>
-                </div>
-              </div>
-
-              <ContactForm email={supportEmail} />
-            </div>
+            <ContactForm email={supportEmail} />
           </div>
         </section>
       </main>
