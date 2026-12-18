@@ -1,0 +1,429 @@
+.flight-story {
+  background: var(--slate-deck);
+  color: #edf4fc;
+  position: relative;
+  z-index: 2;
+  min-height: 270vh;
+}
+
+.flight-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 76px;
+  padding-bottom: 36px;
+}
+
+.flight-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at calc(24% + var(--proc-p, 0) * 52%) 42%, rgba(56, 189, 248, 0.16), transparent 46%),
+    radial-gradient(circle at calc(78% - var(--proc-p, 0) * 24%) 76%, rgba(245, 185, 99, 0.1), transparent 44%);
+  pointer-events: none;
+}
+
+.flight-frame {
+  position: relative;
+  display: grid;
+  gap: clamp(28px, 4.4vh, 52px);
+}
+
+.flight-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(148, 197, 255, 0.14);
+}
+
+.flight-kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b7cde4;
+}
+
+.flight-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--sky);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.flight-skip {
+  font-size: 13px;
+  color: #8ea7c4;
+  transition: color 0.25s;
+}
+
+.flight-skip:hover {
+  color: #fff;
+}
+
+.flight-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+  padding-block: clamp(8px, 2vh, 24px);
+}
+
+.flight-copy-col {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3.2vw, 44px);
+}
+
+.flight-ghost-num {
+  font-size: clamp(104px, 13vw, 196px);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(56, 189, 248, 0.28);
+  pointer-events: none;
+  user-select: none;
+  min-width: 1.15ch;
+  transform: translate3d(0, calc((var(--proc-p, 0) - 0.5) * -24px), 0);
+  will-change: transform;
+}
+
+.flight-slides {
+  position: relative;
+  min-height: 300px;
+  display: grid;
+  align-items: center;
+}
+
+.flight-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  filter: blur(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.72s var(--ease),
+    filter 0.55s var(--ease);
+}
+
+.flight-slide.is-before {
+  transform: translate3d(0, -28px, 0);
+}
+
+.flight-slide.is-active {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+
+.flight-phase-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 16px;
+}
+
+.flight-phase-pill b {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--amber);
+}
+
+.flight-slide h3 {
+  margin: 0 0 18px;
+  font-size: clamp(38px, 4.6vw, 66px);
+  line-height: 0.98;
+  letter-spacing: -0.048em;
+  color: #f8fbff;
+}
+
+.flight-slide p {
+  margin: 0;
+  max-width: 44ch;
+  color: #b1c6de;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.72;
+}
+
+.flight-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(7, 17, 30, 0.7);
+  border: 1px solid rgba(148, 197, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.flight-meta-chip span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--sky);
+}
+
+.flight-meta-chip small {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* Scroll-scrubbed SVG Flight Route Radar Card */
+.flight-radar-card {
+  position: relative;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.12), transparent 52%),
+    linear-gradient(165deg, rgba(7, 17, 30, 0.88) 0%, rgba(10, 24, 42, 0.96) 100%);
+  border: 1px solid rgba(148, 197, 255, 0.18);
+  box-shadow:
+    0 32px 64px -28px rgba(2, 8, 18, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transform: perspective(900px) rotateY(calc(-4deg + var(--proc-p, 0) * 8deg));
+  will-change: transform;
+}
+
+.radar-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(148, 197, 255, 0.12);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #93b4d8;
+}
+
+.radar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22);
+}
+
+.radar-state {
+  margin-left: auto;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.radar-canvas {
+  padding: 12px 14px 6px;
+}
+
+.radar-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.radar-ring {
+  stroke: rgba(148, 197, 255, 0.1);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.radar-axis {
+  stroke: rgba(148, 197, 255, 0.08);
+  stroke-width: 1;
+}
+
+.radar-route-base {
+  stroke: rgba(148, 197, 255, 0.22);
+  stroke-width: 1.8;
+  stroke-dasharray: 5 6;
+}
+
+.radar-route-trail {
+  transition: stroke-dashoffset 0.06s linear;
+}
+
+.radar-wp-halo {
+  fill: rgba(56, 189, 248, 0.08);
+  stroke: rgba(56, 189, 248, 0.25);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.4s, stroke 0.4s, transform 0.5s var(--ease);
+}
+
+.radar-wp-core {
+  fill: #476282;
+  transition: fill 0.35s;
+}
+
+.radar-wp.is-reached .radar-wp-core {
+  fill: var(--sky);
+}
+
+.radar-wp.is-current .radar-wp-core {
+  fill: var(--amber);
+}
+
+.radar-wp.is-current .radar-wp-halo {
+  fill: rgba(245, 185, 99, 0.18);
+  stroke: rgba(245, 185, 99, 0.65);
+  transform: scale(1.22);
+}
+
+.radar-wp-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  fill: #e2eefc;
+  letter-spacing: 0.08em;
+}
+
+.radar-wp-sub {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: #849fbe;
+}
+
+.radar-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 13px 18px 16px;
+  border-top: 1px solid rgba(148, 197, 255, 0.12);
+  background: rgba(5, 12, 22, 0.48);
+}
+
+.radar-footer small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #6e8bad;
+  margin-bottom: 3px;
+}
+
+.radar-footer b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #edf4fc;
+}
+
+/* Continuous scroll-filled bottom segments */
+.flight-segments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.flight-seg {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  color: #7d96b4;
+  transition: color 0.3s;
+}
+
+.flight-seg:hover,
+.flight-seg.is-active {
+  color: #f8fbff;
+}
+
+.flight-seg-bar {
+  display: block;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(148, 197, 255, 0.16);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.flight-seg-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--sky), var(--amber));
+  transform-origin: left;
+  /* Continuous fill based on --proc-p and --seg-i (0, 1, 2) */
+  transform: scaleX(clamp(0, calc((var(--proc-p, 0) * 3) - var(--seg-i, 0)), 1));
+  will-change: transform;
+}
+
+.flight-seg-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.flight-seg-label small {
+  font-family: var(--font-mono);
+  color: var(--amber);
+  margin-right: 6px;
+}
+
+.flight-mobile-list {
+  display: none;
+}
+
+@media (max-width: 1060px) {
+  .flight-stage {
+    grid-template-columns: 1fr;
+  }
+  .flight-radar-card {
+    display: none;
+  }
+}
+
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .flight-story {
+    min-height: auto;
+    padding-block: 76px;
+  }
+  .flight-sticky {
+    display: none;
+  }
+  .flight-mobile-list {
+    display: grid;
+    gap: 18px;
+  }
+  .flight-mobile-heading {
+    margin: 0 0 8px;
+    font-size: clamp(32px, 8vw, 44px);
+    color: #f8fbff;
+  }
+  .flight-mobile-card {
+    padding: 24px;
+    border-radius: 18px;
+    background: rgba(7, 17, 30, 0.72);
+    border: 1px solid rgba(148, 197, 255, 0.16);
+  }
+  .flight-mobile-card h3 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    color: #f8fbff;
+  }
+  .flight-mobile-card p {
+    margin: 0;
+    color: #a9bed6;
+    font-size: 14px;
+  }
+}
