@@ -74,7 +74,7 @@ export function FlightStory() {
     function tick() {
       rafId = 0;
       const diff = targetP - currentP;
-      currentP += diff * 0.16;
+      currentP += diff * 0.22;
       if (Math.abs(diff) < 0.0004) currentP = targetP;
       applyP(currentP);
       if (Math.abs(targetP - currentP) >= 0.0004) {
@@ -121,7 +121,7 @@ export function FlightStory() {
 
   return (
     <section
-      className="flight-story sheet sheet-dark"
+      className="flight-story sheet sheet-light"
       id="why-us"
       ref={sectionRef}
       aria-labelledby="flight-story-title"

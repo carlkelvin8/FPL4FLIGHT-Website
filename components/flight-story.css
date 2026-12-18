@@ -1,9 +1,9 @@
 .flight-story {
-  background: #011139;
-  color: #edf2ff;
+  background: var(--cloud);
+  color: var(--ink);
   position: relative;
   z-index: 2;
-  min-height: 270vh;
+  min-height: 210vh;
 }
 
 .flight-sticky {
@@ -51,7 +51,7 @@
   font-size: clamp(28px, 3.2vw, 44px);
   line-height: 1.04;
   letter-spacing: -0.045em;
-  color: #f8fbff;
+  color: var(--ink);
 }
 
 .runway-head-right {
@@ -66,7 +66,7 @@
   width: clamp(160px, 18vw, 240px);
   height: 3px;
   border-radius: 99px;
-  background: rgba(148, 197, 255, 0.18);
+  background: #d5dcf0;
 }
 
 .runway-track-fill {
@@ -85,19 +85,19 @@
   left: calc(var(--proc-p, 0) * 100%);
   transform: translate(-50%, -52%);
   font-size: 14px;
-  color: #fff;
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+  color: #011139;
   will-change: left;
 }
 
 .runway-skip {
   font-size: 13px;
-  color: #8ea7c4;
+  font-weight: 600;
+  color: #4b5a7c;
   transition: color 0.25s;
 }
 
 .runway-skip:hover {
-  color: #fff;
+  color: #2b2bfe;
 }
 
 /* 3-Panel Horizontal Expanding Deck */
@@ -115,11 +115,11 @@
   overflow: hidden;
   cursor: pointer;
   transition:
-    flex-grow 0.78s var(--ease),
-    background 0.55s var(--ease),
-    border-color 0.45s,
-    box-shadow 0.6s var(--ease),
-    transform 0.5s var(--ease);
+    flex-grow 0.52s var(--ease),
+    background 0.4s var(--ease),
+    border-color 0.35s,
+    box-shadow 0.45s var(--ease),
+    transform 0.4s var(--ease);
   will-change: flex-grow;
 }
 
@@ -132,43 +132,43 @@
   transform: translateY(-4px);
 }
 
-/* Distinct Material Themes per Panel — strictly Logo Navy / Cobalt / White */
+/* Distinct Material Themes per Panel — Crisp Light Surface + Bold Navy/Cobalt Contrast */
 .rpanel-paper {
-  background: #07194a;
-  border: 1px solid rgba(107, 122, 255, 0.2);
-  color: #e2e8ff;
+  background: #011139;
+  border: 1px solid #011139;
+  color: #ffffff;
 }
 
 .rpanel-paper.is-open {
   background: #ffffff;
-  border-color: #ffffff;
+  border-color: #d5dcf0;
   color: var(--ink);
-  box-shadow: 0 36px 80px -28px rgba(1, 17, 57, 0.45);
+  box-shadow: 0 28px 64px -28px rgba(1, 17, 57, 0.16);
 }
 
 .rpanel-cockpit {
-  background: #07194a;
-  border: 1px solid rgba(107, 122, 255, 0.2);
-  color: #f8faff;
+  background: #011139;
+  border: 1px solid #011139;
+  color: #ffffff;
 }
 
 .rpanel-cockpit.is-open {
-  background: #081c54;
+  background: #011139;
   border-color: #2b2bfe;
-  box-shadow: 0 36px 80px -28px rgba(43, 43, 254, 0.36);
+  box-shadow: 0 32px 72px -28px rgba(1, 17, 57, 0.34);
 }
 
 .rpanel-ivory {
-  background: #07194a;
-  border: 1px solid rgba(107, 122, 255, 0.2);
-  color: #e2e8ff;
+  background: #011139;
+  border: 1px solid #011139;
+  color: #ffffff;
 }
 
 .rpanel-ivory.is-open {
-  background: #eef1ff;
-  border-color: #cfd6ff;
+  background: #ffffff;
+  border-color: #d5dcf0;
   color: var(--ink);
-  box-shadow: 0 36px 80px -28px rgba(1, 17, 57, 0.4);
+  box-shadow: 0 28px 64px -28px rgba(1, 17, 57, 0.16);
 }
 
 /* Collapsed Vertical Rail */
@@ -221,9 +221,9 @@
   flex-direction: column;
   justify-content: space-between;
   opacity: 0;
-  transform: translate3d(18px, 0, 0);
+  transform: translate3d(14px, 0, 0);
   pointer-events: none;
-  transition: opacity 0.45s 0.14s var(--ease), transform 0.65s 0.1s var(--ease);
+  transition: opacity 0.34s 0.08s var(--ease), transform 0.45s 0.06s var(--ease);
 }
 
 .rpanel.is-open .rpanel-body {
@@ -531,7 +531,7 @@
   .flight-mobile-heading {
     margin: 0 0 10px;
     font-size: clamp(30px, 8vw, 42px);
-    color: #f8fbff;
+    color: var(--ink);
   }
   .flight-mobile-card {
     padding: 24px;

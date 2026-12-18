@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DepartureHero } from "../components/departure-hero";
-import { FlightCursor } from "../components/flight-cursor";
 import { FlightStory } from "../components/flight-story";
 import { LaunchSplash } from "../components/launch-splash";
 import { ManifestoStatement } from "../components/manifesto-statement";
@@ -91,7 +90,6 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <FlightCursor />
       <LaunchSplash />
       <SiteMotion />
       <a className="skip-link" href="#main">
@@ -143,7 +141,7 @@ export default function Home() {
           <DepartureHero />
         </div>
 
-        <div data-surface="dark">
+        <div data-surface="light">
           <FlightStory />
         </div>
 
