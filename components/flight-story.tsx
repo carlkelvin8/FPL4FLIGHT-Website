@@ -12,7 +12,6 @@ const chapters = [
     copy: "Start with your aircraft, route, and crew. Complete your CAAP flight plan (ATS 2019-1) and keep your passenger manifest right beside it.",
     badge: "RPLL → RPVM · ATS 2019-1",
     metric: "Forms & manifests linked",
-    telemetry: { leg: "RPLL · MANILA", alt: "GND", state: "PLAN FILED" },
   },
   {
     id: "flight-forms",
@@ -22,7 +21,6 @@ const chapters = [
     copy: "Open saved forms right on the ramp, even without signal. Run through pre-flight checklists, capture digital signatures, and sync automatically when you reconnect.",
     badge: "OFFLINE READY · PDF EXPORT",
     metric: "Signed on device, queued to sync",
-    telemetry: { leg: "RPLB · ENROUTE", alt: "FL085", state: "OFFLINE SYNC" },
   },
   {
     id: "flight-log",
@@ -32,17 +30,11 @@ const chapters = [
     copy: "Record flight time in both your pilot and aircraft logbooks before leaving the apron. Your totals, history, and records stay organized for the next leg.",
     badge: "PILOT + AIRCRAFT LOGBOOK",
     metric: "Hours & entries synced",
-    telemetry: { leg: "RPVM · CEBU", alt: "APRON", state: "1.8 HRS LOGGED" },
   },
 ];
 
-const ROUTE_PATH = "M 54 252 C 118 190, 152 132, 206 146 C 260 160, 294 96, 358 58";
-
 export function FlightStory() {
   const sectionRef = useRef<HTMLElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-  const trailRef = useRef<SVGPathElement>(null);
-  const planeRef = useRef<SVGGElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -52,28 +44,12 @@ export function FlightStory() {
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
     let lastStep = 0;
-    let totalLen = 0;
-
-    function initPath() {
-      const pEl = pathRef.current;
-      const tEl = trailRef.current;
-      if (!pEl || !tEl) return;
-      totalLen = pEl.getTotalLength();
-      tEl.style.strokeDasharray = `${totalLen}`;
-    }
-
-    initPath();
 
     function update() {
       frame = 0;
       if (!root) return;
-      const pEl = pathRef.current;
-      const tEl = trailRef.current;
-      const plane = planeRef.current;
-
       if (!motion.matches) {
         root.style.setProperty("--proc-p", "1");
-        if (tEl) tEl.style.strokeDashoffset = "0";
         return;
       }
 
@@ -83,18 +59,6 @@ export function FlightStory() {
       const p = Math.min(1, Math.max(0, raw));
 
       root.style.setProperty("--proc-p", p.toFixed(4));
-
-      // Continuous SVG route trail & banking aircraft position
-      if (pEl && tEl && plane && totalLen > 0) {
-        const dist = totalLen * p;
-        tEl.style.strokeDashoffset = `${(totalLen - dist).toFixed(2)}`;
-
-        const pt = pEl.getPointAtLength(dist);
-        const ahead = pEl.getPointAtLength(Math.min(totalLen, dist + 3));
-        const behind = pEl.getPointAtLength(Math.max(0, dist - 3));
-        const angle = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI;
-        plane.setAttribute("transform", `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}) rotate(${angle.toFixed(2)})`);
-      }
 
       const step = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
       if (step !== lastStep) {
@@ -132,6 +96,13 @@ export function FlightStory() {
     const targetP = index === 0 ? 0.06 : index === 1 ? 0.5 : 0.94;
     const top = root.getBoundingClientRect().top + window.scrollY + scrollable * targetP;
     window.scrollTo({ top, behavior: "smooth" });
+  }
+
+  function cardState(index: number) {
+    if (index === active) return "is-front";
+    if (index < active) return "is-done";
+    if (index === active + 1) return "is-next";
+    return "is-far";
   }
 
   return (
@@ -186,104 +157,121 @@ export function FlightStory() {
               </div>
             </div>
 
-            {/* Live scroll-scrubbed Philippine flight route instrument */}
-            <div className="flight-radar-card" aria-hidden="true">
-              <div className="radar-header">
-                <span className="radar-dot" />
-                <span>LIVE LEG TRACK · RP-C1842</span>
-                <span className="radar-state">{chapters[active].telemetry.state}</span>
+            {/* Tactile stacked aviation document cards synced to each chapter */}
+            <div className="flight-deck-stack" aria-hidden="true">
+              {/* Card 01: CAAP Flight Plan */}
+              <div className={`deck-card deck-card-plan ${cardState(0)}`}>
+                <div className="deck-card-head">
+                  <span className="deck-doc-tag">CAAP · ATS 2019-1</span>
+                  <span className="deck-pill-sky">READY TO FILE</span>
+                </div>
+
+                <div className="deck-route-strip">
+                  <div>
+                    <small>DEPARTURE</small>
+                    <strong>RPLL</strong>
+                    <span>Manila</span>
+                  </div>
+                  <div className="deck-route-line">
+                    <span className="deck-route-dash" />
+                    <span className="deck-route-dist">308 NM</span>
+                  </div>
+                  <div className="deck-route-right">
+                    <small>DESTINATION</small>
+                    <strong>RPVM</strong>
+                    <span>Mactan-Cebu</span>
+                  </div>
+                </div>
+
+                <div className="deck-spec-grid">
+                  <div>
+                    <small>AIRCRAFT</small>
+                    <b>RP-C1842 · C172S</b>
+                  </div>
+                  <div>
+                    <small>RULES / EET</small>
+                    <b>VFR · 01:48</b>
+                  </div>
+                  <div>
+                    <small>MANIFEST</small>
+                    <b>4 PAX · Linked</b>
+                  </div>
+                  <div>
+                    <small>ALTERNATE</small>
+                    <b>RPVI · Iloilo</b>
+                  </div>
+                </div>
               </div>
 
-              <div className="radar-canvas">
-                <svg viewBox="0 0 412 300" fill="none" className="radar-svg">
-                  <defs>
-                    <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#38bdf8" />
-                      <stop offset="55%" stopColor="#7dd3fc" />
-                      <stop offset="100%" stopColor="#f5b963" />
-                    </linearGradient>
-                    <filter id="planeGlow" x="-40%" y="-40%" width="180%" height="180%">
-                      <feGaussianBlur stdDeviation="3.5" result="blur" />
-                      <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                  </defs>
+              {/* Card 02: Offline Ramp Checklist & On-Device Signature */}
+              <div className={`deck-card deck-card-ramp ${cardState(1)}`}>
+                <div className="deck-card-head">
+                  <span className="deck-doc-tag">RAMP CHECKLIST</span>
+                  <span className="deck-pill-amber">OFFLINE READY</span>
+                </div>
 
-                  {/* Subtle aviation radar rings */}
-                  <circle cx="206" cy="150" r="56" className="radar-ring" />
-                  <circle cx="206" cy="150" r="112" className="radar-ring" />
-                  <circle cx="206" cy="150" r="168" className="radar-ring" />
-                  <line x1="206" y1="8" x2="206" y2="292" className="radar-axis" />
-                  <line x1="16" y1="150" x2="396" y2="150" className="radar-axis" />
+                <ul className="deck-checks">
+                  <li>
+                    <span className="deck-check-mark">✓</span>
+                    <div>
+                      <b>Weight &amp; balance verified</b>
+                      <small>Saved locally · No signal required</small>
+                    </div>
+                  </li>
+                  <li>
+                    <span className="deck-check-mark">✓</span>
+                    <div>
+                      <b>Pre-flight walkaround signed</b>
+                      <small>RP-C1842 · Ready for PDF export</small>
+                    </div>
+                  </li>
+                </ul>
 
-                  {/* Planned dashed route */}
-                  <path
-                    ref={pathRef}
-                    d={ROUTE_PATH}
-                    className="radar-route-base"
-                  />
-
-                  {/* Scroll-drawn active flight trail */}
-                  <path
-                    ref={trailRef}
-                    d={ROUTE_PATH}
-                    stroke="url(#routeGrad)"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    className="radar-route-trail"
-                  />
-
-                  {/* Waypoint 1: RPLL Manila */}
-                  <g className={`radar-wp${active >= 0 ? " is-reached" : ""}${active === 0 ? " is-current" : ""}`}>
-                    <circle cx="54" cy="252" r="14" className="radar-wp-halo" />
-                    <circle cx="54" cy="252" r="4.5" className="radar-wp-core" />
-                    <text x="68" y="256" className="radar-wp-code">RPLL</text>
-                    <text x="68" y="270" className="radar-wp-sub">01 · Plan</text>
-                  </g>
-
-                  {/* Waypoint 2: RPLB Ramp / Enroute */}
-                  <g className={`radar-wp${active >= 1 ? " is-reached" : ""}${active === 1 ? " is-current" : ""}`}>
-                    <circle cx="206" cy="146" r="14" className="radar-wp-halo" />
-                    <circle cx="206" cy="146" r="4.5" className="radar-wp-core" />
-                    <text x="220" y="142" className="radar-wp-code">RPLB</text>
-                    <text x="220" y="156" className="radar-wp-sub">02 · Offline</text>
-                  </g>
-
-                  {/* Waypoint 3: RPVM Cebu */}
-                  <g className={`radar-wp${active >= 2 ? " is-reached" : ""}${active === 2 ? " is-current" : ""}`}>
-                    <circle cx="358" cy="58" r="14" className="radar-wp-halo" />
-                    <circle cx="358" cy="58" r="4.5" className="radar-wp-core" />
-                    <text x="284" y="48" className="radar-wp-code">RPVM</text>
-                    <text x="272" y="62" className="radar-wp-sub">03 · Logbook</text>
-                  </g>
-
-                  {/* Banking aircraft icon following the path */}
-                  <g ref={planeRef} transform="translate(54, 252) rotate(-38)" filter="url(#planeGlow)">
+                <div className="deck-sig-box">
+                  <div className="deck-sig-meta">
+                    <small>PIC DIGITAL SIGNATURE</small>
+                    <span>QUEUED TO SYNC</span>
+                  </div>
+                  <svg viewBox="0 0 260 54" fill="none" className="deck-sig-svg">
                     <path
-                      d="M 11 0 L -5 -7 L -2 0 L -5 7 Z"
-                      fill="#f5b963"
-                      stroke="#ffffff"
-                      strokeWidth="0.9"
-                      strokeLinejoin="round"
+                      d="M 14 38 C 28 10, 40 10, 34 38 C 30 48, 52 16, 66 34 C 74 44, 86 22, 98 34 C 110 46, 126 14, 138 30 C 148 42, 168 26, 194 31 C 214 34, 232 28, 246 25"
+                      className="deck-sig-path"
                     />
-                  </g>
-                </svg>
+                  </svg>
+                </div>
               </div>
 
-              <div className="radar-footer">
-                <div>
-                  <small>WAYPOINT</small>
-                  <b>{chapters[active].telemetry.leg}</b>
+              {/* Card 03: Pilot & Aircraft Logbook */}
+              <div className={`deck-card deck-card-log ${cardState(2)}`}>
+                <div className="deck-card-head">
+                  <span className="deck-doc-tag">LOGBOOK ENTRY</span>
+                  <span className="deck-pill-green">SYNCED</span>
                 </div>
-                <div>
-                  <small>PHASE</small>
-                  <b>{chapters[active].telemetry.alt}</b>
+
+                <div className="deck-log-hero">
+                  <div>
+                    <small>FLIGHT TIME LOGGED</small>
+                    <strong>1.8 <span>HRS</span></strong>
+                  </div>
+                  <div className="deck-log-leg">
+                    <span>RPLL → RPVM</span>
+                    <small>PIC · Day VFR</small>
+                  </div>
                 </div>
-                <div>
-                  <small>FORMS</small>
-                  <b>ATS 2019-1</b>
+
+                <div className="deck-log-rows">
+                  <div className="deck-log-row">
+                    <span>Pilot Logbook</span>
+                    <b>Updated · 142.6 hrs total</b>
+                  </div>
+                  <div className="deck-log-row">
+                    <span>Aircraft Log · RP-C1842</span>
+                    <b>Airframe &amp; Hobbs linked</b>
+                  </div>
+                </div>
+
+                <div className="deck-log-bar">
+                  <span />
                 </div>
               </div>
             </div>
