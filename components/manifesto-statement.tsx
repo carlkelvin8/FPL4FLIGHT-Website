@@ -42,8 +42,10 @@ export function ManifestoStatement() {
         return;
       }
       const rect = root.getBoundingClientRect();
-      const scrollable = Math.max(1, rect.height - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const vh = window.innerHeight || 1;
+      const scrollable = Math.max(1, rect.height - vh);
+      // Begin illuminating as the section enters view so the opening words are already sharp
+      const p = Math.min(1, Math.max(0, (vh * 0.32 - rect.top) / (scrollable + vh * 0.22)));
       root.style.setProperty("--stmt-p", p.toFixed(4));
     }
 
